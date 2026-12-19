@@ -14,6 +14,7 @@
   --amber: #ffb020;
   --danger: #ff4d5e;
   --danger-soft: rgba(255, 77, 94, 0.12);
+  --logo: #f5f1e7;   /* CJY monogram fill on dark surfaces (applied through a CSS mask) */
 
   /* Surfaces (dark default) */
   --bg: #08080c;
@@ -69,6 +70,7 @@
   --accent-soft: rgba(124, 92, 255, 0.1);
   --mint-soft: rgba(0, 176, 130, 0.1);
   --danger-soft: rgba(255, 77, 94, 0.1);
+  --logo: #112038;   /* CJY monogram fill on light surfaces */
 
   --shadow-sm: 0 1px 2px rgba(20, 20, 50, 0.06);
   --shadow: 0 12px 30px rgba(20, 20, 50, 0.08);
@@ -683,8 +685,35 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   gap: 24px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: 11px; flex: none; }
+/* Brand lockup: CJY monogram (CSS mask, follows the theme) + hairline + STUDIOS */
+.brand { display: inline-flex; align-items: center; gap: 12px; flex: none; }
 
+.brand-logo {
+  display: block;
+  width: 58px;
+  height: 34px;
+  flex: none;
+  background-color: var(--logo);
+  -webkit-mask: url("../img/logo.png") center / contain no-repeat;
+  mask: url("../img/logo.png") center / contain no-repeat;
+  transition: opacity 0.18s;
+}
+.brand:hover .brand-logo { opacity: 0.85; }
+
+.brand-divider { width: 1px; height: 20px; background: var(--border-strong); flex: none; }
+
+.brand-text {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Initial-based avatar badge (team cards, reviewer avatars) */
 .brand-mark {
   width: 38px;
   height: 38px;
@@ -699,16 +728,6 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   letter-spacing: 0.02em;
   box-shadow: 0 6px 18px rgba(124, 92, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
-
-.brand-text {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-.brand-text span { display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.28em; color: var(--muted); }
 
 .nav { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
 
@@ -1504,6 +1523,9 @@ tbody tr:hover td { background: var(--surface-2); color: var(--text); }
   gap: 40px;
   padding-bottom: 48px;
 }
+.footer-brand .brand-logo { width: 68px; height: 40px; }
+.footer-brand .brand-divider { height: 24px; }
+.footer-brand .brand-text { font-size: 0.82rem; }
 .footer-brand p { font-size: 0.88rem; max-width: 34ch; margin-top: 16px; }
 .footer-col h6 { color: var(--text); margin-bottom: 16px; }
 .footer-col ul { display: grid; gap: 10px; }
@@ -1546,6 +1568,38 @@ tbody tr:hover td { background: var(--surface-2); color: var(--text); }
 .swatch-meta { padding: 10px 12px; }
 .swatch-meta strong { display: block; font-size: 0.82rem; }
 .swatch-meta code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+/* Logo tiles (styleguide → Brand) */
+.logo-tile {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 26px 20px 18px;
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--surface);
+}
+.logo-tile.is-navy { background: #112038; border-color: #1d3252; }
+.logo-tile.is-cream { background: #f5f1e7; border-color: #e4dccb; }
+.logo-tile img.logo-tile-mark { height: 62px; width: auto; display: block; }
+.logo-tile-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.logo-tile.is-navy .logo-tile-label { color: #9fb0c9; }
+.logo-tile.is-cream .logo-tile-label { color: #5a6479; }
+.logo-icons { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 62px; }
+.logo-icons img { display: block; border-radius: 22%; }
+.logo-icons .li-64 { width: 64px; height: 64px; }
+.logo-icons .li-40 { width: 40px; height: 40px; }
+.logo-icons .li-24 { width: 24px; height: 24px; }
+.logo-note { font-size: 0.82rem; color: var(--muted); }
 
 .demo-box {
   border: 1px dashed var(--border-strong);
@@ -1693,6 +1747,12 @@ tbody tr:hover td { background: var(--surface-2); color: var(--text); }
 
 @media (max-width: 640px) {
   .hero-art { display: none; }
+}
+
+@media (max-width: 560px) {
+  .brand { gap: 0; }
+  .brand-divider, .brand-text { display: none; }
+  .brand-logo { width: 51px; height: 30px; }
 }
 
 @media (max-width: 420px) {

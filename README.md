@@ -49,9 +49,10 @@ CJY STUDIO/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your game catalogue lives here
 │  ├─ js/app.js          ← theme toggle, rendering, search/filter, modals, toasts
-│  └─ img/favicon.svg
+│  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
+├─ favicon.ico
 ├─ apk/                  ← put your real .apk files here
-└─ tools/                ← local preview server + footer sync / HTML checker (dev only)
+└─ tools/                ← local preview server, footer sync / HTML checker, make-logo.ps1 (dev only)
 ```
 
 ---
@@ -104,7 +105,35 @@ Everything is plain HTML. Placeholders to replace before launch:
 - "6 page templates" badge on the styleguide if you add/remove pages
 
 ### Change colours / fonts
-All design tokens are at the top of **`assets/css/style.css`** under `:root` (dark theme) and `[data-theme="light"]`. Change `--accent` and `--mint` and the whole site follows.
+All design tokens are at the top of **`assets/css/style.css`** under `:root` (dark theme) and `[data-theme="light"]`. Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on dark, `#112038` on light).
+
+### Logo & brand assets
+The CJY monogram (master artwork saved at `tools/logo-source.jpg`) is used as the header/footer lockup and for every icon:
+
+| File | Use |
+|---|---|
+| `assets/img/logo.png` | Navy `#112038` monogram, transparent — light surfaces + the CSS mask source |
+| `assets/img/logo-light.png` | Cream `#F5F1E7` monogram, transparent — dark surfaces, social cards |
+| `favicon.ico`, `assets/img/favicon.svg` | Browser-tab icons (navy tile, cream monogram) |
+| `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Home-screen / app icons |
+| `assets/img/og-cover.png` | 1200×630 social-share image used by the Open Graph tags |
+
+Header and footer markup for the lockup (same on every page):
+
+```html
+<a class="brand" href="index.html" aria-label="CJY STUDIOS home">
+  <span class="brand-logo" aria-hidden="true"></span>
+  <span class="brand-divider" aria-hidden="true"></span>
+  <span class="brand-text">Studios</span>
+</a>
+```
+
+`.brand-logo` is an empty span filled with `--logo` and masked by `logo.png`, so it recolours itself for dark/light themes. Below 560px the hairline and "STUDIOS" hide, leaving just the monogram.
+If you replace the artwork, overwrite `tools/logo-source.jpg` and regenerate every asset with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/make-logo.ps1
+```
 
 ### Footer / consistency check
 If you edit the footer in `index.html`, run this to copy it to every other page and verify the HTML is still balanced:

@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UI Kit &amp; Layout Examples — CJY STUDIOS</title>
   <meta name="description" content="The complete CJY STUDIOS design system: colours, typography, buttons, forms, cards, navigation, feedback states and layout examples.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CJY STUDIOS">
+  <meta property="og:title" content="UI Kit &amp; Layout Examples — CJY STUDIOS">
+  <meta property="og:description" content="The complete CJY STUDIOS design system: colours, typography, buttons, forms, cards, navigation, feedback states and layout examples.">
+  <meta property="og:image" content="https://cjystudios.netlify.app/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#08080c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -20,8 +30,9 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="CJY STUDIOS home">
-      <span class="brand-mark">CJY</span>
-      <span class="brand-text">CJY<span>Studios</span></span>
+      <span class="brand-logo" aria-hidden="true"></span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-text">Studios</span>
     </a>
     <nav class="nav" id="primaryNav" aria-label="Primary navigation">
       <a class="nav-link" href="index.html">Home</a>
@@ -85,7 +96,7 @@
 
       <!-- ============ SIDE NAV ============ -->
       <aside class="sg-nav" aria-label="UI kit sections">
-        <a href="#colors">01 · Colour</a>
+        <a href="#colors">01 · Colour &amp; logo</a>
         <a href="#type">02 · Typography</a>
         <a href="#buttons">03 · Buttons</a>
         <a href="#badges">04 · Badges &amp; chips</a>
@@ -108,6 +119,32 @@
             <h2>Colour</h2>
           </div>
           <p class="lead" style="font-size:.95rem">Two accents carry the brand: violet for actions, mint for success and "live" states. Everything else is a neutral surface.</p>
+
+          <h4 class="mt-6 mb-4">Logo</h4>
+          <div class="grid grid-3">
+            <div class="logo-tile is-navy">
+              <img class="logo-tile-mark" src="assets/img/logo-light.png" alt="CJY STUDIOS monogram in cream on navy" width="105" height="62">
+              <span class="logo-tile-label">Navy tile · app mark</span>
+            </div>
+            <div class="logo-tile is-cream">
+              <img class="logo-tile-mark" src="assets/img/logo.png" alt="CJY STUDIOS monogram in navy on cream" width="105" height="62">
+              <span class="logo-tile-label">Cream · print &amp; social</span>
+            </div>
+            <div class="logo-tile is-cream">
+              <div class="logo-icons">
+                <img class="li-64" src="assets/img/icon-192.png" alt="App icon at 64 pixels" width="64" height="64">
+                <img class="li-40" src="assets/img/icon-192.png" alt="" width="40" height="40">
+                <img class="li-24" src="assets/img/icon-192.png" alt="" width="24" height="24">
+              </div>
+              <span class="logo-tile-label">App icon · 64 / 40 / 24 px</span>
+            </div>
+          </div>
+          <p class="logo-note mt-4">
+            The header and footer use the live lockup — monogram, hairline, STUDIOS. The monogram is applied
+            through a CSS mask so it follows the theme via <code class="mono">--logo</code>
+            (<code class="mono">#F5F1E7</code> on dark, <code class="mono">#112038</code> on light).
+            Keep clear space around the mark of at least the height of the “C”.
+          </p>
 
           <h4 class="mt-6 mb-4">Brand</h4>
           <div class="grid grid-4">
@@ -798,6 +835,7 @@
             <table>
               <thead><tr><th>Token</th><th>Value</th><th>Where it's used</th></tr></thead>
               <tbody>
+                <tr><td class="mono">--logo</td><td>#F5F1E7 / #112038</td><td>CJY monogram fill (dark / light)</td></tr>
                 <tr><td class="mono">--container</td><td>1200px</td><td>Max content width</td></tr>
                 <tr><td class="mono">--header-h</td><td>72px / 64px</td><td>Sticky header height</td></tr>
                 <tr><td class="mono">--radius</td><td>14px</td><td>Inputs, small cards</td></tr>
@@ -855,8 +893,9 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="CJY STUDIOS home">
-          <span class="brand-mark">CJY</span>
-          <span class="brand-text">CJY<span>Studios</span></span>
+          <span class="brand-logo" aria-hidden="true"></span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-text">Studios</span>
         </a>
         <p>An indie game studio building small, complete Android games. Free to download, free to keep.</p>
         <div class="socials mt-4">
