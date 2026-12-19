@@ -19,7 +19,7 @@ Run from the project folder in PowerShell. `npx.cmd` avoids the PowerShell scrip
 $stage = Join-Path $env:TEMP "cjy-pages-upload"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage, "$stage\assets", "$stage\apk" | Out-Null
-Copy-Item *.html, favicon.ico, .nojekyll -Destination $stage
+Copy-Item *.html, favicon.ico, .nojekyll, _redirects -Destination $stage
 Copy-Item assets\* -Destination "$stage\assets" -Recurse
 Copy-Item apk\README.txt -Destination "$stage\apk"
 
