@@ -7,9 +7,8 @@ No frameworks, no build step, no server, no tracking. Just HTML, CSS and a littl
 ## Live site
 
 **https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages, deployed with Wrangler, HTTPS included.
-**https://cjystudios.netlify.app/** — free hosting on Netlify, HTTPS included.
 
-> Both copies are manual uploads (neither is linked to a Git repo yet). After editing files locally, re-deploy using the commands below. For a clean zip on Windows use `tar.exe -a -c -f site.zip *` from inside the folder — PowerShell's `Compress-Archive` writes backslash paths that Netlify rejects.
+> The Cloudflare copy is a manual upload (it is not linked to a Git repo yet). After editing files locally, re-deploy using the commands below. (The earlier Netlify copy and its Netlify account were deleted on 2026-12-19.)
 
 ### Re-deploy to Cloudflare Pages (Wrangler)
 
