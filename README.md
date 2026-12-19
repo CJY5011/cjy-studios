@@ -39,7 +39,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Two ways to play" section (browser play vs APK install), "Support the studio" donation section |
+| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Two ways to play" section (browser play vs APK install), "Support the studio" Touch 'n Go donation section |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
@@ -117,7 +117,7 @@ The site downloads that URL in place (via a hidden link, no redirect to GitHub),
 
 ### Change text, links, socials
 Everything is plain HTML. Placeholders to replace before launch:
-- Donation button on the home page — set `SUPPORT_URL` at the top of `assets/js/data.js` to your Buy Me a Coffee page URL. While it is empty the button shows a "coming soon" notice.
+- Donation details on the home page - the Touch 'n Go account number `121563237174` is shown in `index.html` under `#support`, with a copy button. If the number changes, update both the visible number and its `#tngNumber` element.
 - Email `hello@cjystudios.example` (about, privacy, terms)
 - Social links `href="#"` in `index.html` footer
 - Press kit button on `about.html`
@@ -195,7 +195,7 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 | Feature | Current state | To make it real |
 |---|---|---|
 | APK download button | Grandma's Flowers downloads from its GitHub Release; the other catalogue entries still show a "Demo build" toast because their `/apk/*.apk` files don't exist yet | Upload real APKs or create GitHub Releases and update `data.js` |
-| Donation button | Shows a "coming soon" notice because `SUPPORT_URL` in `data.js` is empty | Create a Buy Me a Coffee page and paste its URL into `SUPPORT_URL` |
+| Donation section | Displays the Touch 'n Go account number `121563237174` with a copy button | Update the number in `index.html` under `#support` if it changes |
 | Contact form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or a `mailto:` link |
 | Press kit button | Placeholder link | Link to a PDF/ZIP |
 | Legal pages | Generic starter text | Review/adapt for your one-person studio |

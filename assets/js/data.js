@@ -13,9 +13,6 @@
    5. Add any new genre to the genre chips in games.html.
    ========================================================================== */
 
-/* Donation button on the home page — paste your Buy Me a Coffee page URL here. */
-const SUPPORT_URL = "";
-
 const GAMES = [
   {
     id: "grandmas-flowers",

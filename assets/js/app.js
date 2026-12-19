@@ -711,34 +711,30 @@
       on(btn, "click", async () => {
         const target = $(btn.dataset.copy);
         if (!target) return;
+        const text = target.textContent.trim();
+        let copied = false;
         try {
-          await navigator.clipboard.writeText(target.textContent.trim());
-          toast("Copied to clipboard");
-        } catch (e) { toast("Copy failed", "info"); }
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {}
+        if (!copied) {
+          const helper = document.createElement("textarea");
+          helper.value = text;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.appendChild(helper);
+          helper.select();
+          try { copied = document.execCommand("copy"); } catch (e) {}
+          helper.remove();
+        }
+        if (copied) toast("Copied to clipboard");
+        else toast("Copy failed — please select the number manually", "info");
       })
     );
   }
 
-  /* ---------- donation button --------------------------------------------- */
-  function initDonate() {
-    const btn = $("#donateBtn");
-    if (!btn) return;
-    const url = typeof SUPPORT_URL !== "undefined" ? String(SUPPORT_URL).trim() : "";
-    if (url) {
-      btn.href = url;
-      btn.target = "_blank";
-      btn.rel = "noopener";
-      $$("[data-donate-coming]").forEach((el) => (el.hidden = true));
-      return;
-    }
-    btn.setAttribute("aria-disabled", "true");
-    on(btn, "click", (e) => {
-      e.preventDefault();
-      toast("Donation page coming soon — thank you for supporting CJY STUDIOS!", "info");
-    });
-  }
-
-  /* ---------- newsletter / contact forms --------------------------------- */
+  /* ---------- contact forms ----------------------------------------------- */
   function initForms() {
     $$("[data-toast-form]").forEach((form) =>
       on(form, "submit", (e) => {
@@ -821,7 +817,6 @@
     initTabs();
     initAccordions();
     initDemos();
-    initDonate();
     initForms();
     initToTop();
     initYear();
