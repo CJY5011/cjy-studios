@@ -305,7 +305,26 @@
   }
 
   /* ---------- download flow ---------------------------------------------- */
+  function isRemoteUrl(url) {
+    return /^https?:\/\//i.test(url || "");
+  }
+
+  function fileNameOf(url) {
+    try {
+      const last = (url || "").split(/[?#]/)[0].split("/").pop();
+      return decodeURIComponent(last || "");
+    } catch (e) {
+      return (url || "").split("/").pop() || "";
+    }
+  }
+
   function downloadModal(g) {
+    const remote = isRemoteUrl(g.downloadUrl);
+    const notice = remote
+      ? '<div class="alert alert-success">' + icon.check +
+          "<div><strong>Official release build</strong>This APK downloads directly from this page — no store, no account and no redirects.</div></div>"
+      : '<div class="alert alert-info">' + icon.info +
+          "<div><strong>Demo build</strong>This template has no APK attached yet. Drop your file in <code class=\"mono\">/apk</code> and set <code class=\"mono\">downloadUrl</code> in <code class=\"mono\">data.js</code>.</div></div>";
     openModal(
       '<div class="modal-head">' +
         '<div class="row" style="gap:14px;flex-wrap:nowrap">' +
@@ -316,11 +335,9 @@
         '<button class="icon-btn" data-close aria-label="Close">' + icon.close + "</button>" +
       "</div>" +
       '<div class="modal-body stack stack-4">' +
-        '<div class="alert alert-info">' + icon.info +
-          "<div><strong>Demo build</strong>This template has no APK attached yet. Drop your file in <code class=\"mono\">/apk</code> and set <code class=\"mono\">downloadUrl</code> in <code class=\"mono\">data.js</code>.</div>" +
-        "</div>" +
+        notice +
         '<dl class="spec-list">' +
-          '<div class="spec-row"><dt>File name</dt><dd class="mono" style="font-size:0.75rem">' + g.downloadUrl.split("/").pop() + "</dd></div>" +
+          '<div class="spec-row"><dt>File name</dt><dd class="mono" style="font-size:0.75rem">' + fileNameOf(g.downloadUrl) + "</dd></div>" +
           '<div class="spec-row"><dt>SHA-256</dt><dd class="mono" style="font-size:0.7rem">' + g.sha.slice(0, 16) + "…</dd></div>" +
           '<div class="spec-row"><dt>Requires</dt><dd>Android ' + g.android + "</dd></div>" +
         "</dl>" +
@@ -361,12 +378,22 @@
   }
 
   async function finishDownload(g, btn, status) {
+    const remote = isRemoteUrl(g.downloadUrl);
     try {
-      const res = await fetch(g.downloadUrl, { method: "HEAD" });
-      if (!res.ok) throw new Error("missing");
+      if (!remote) {
+        const res = await fetch(g.downloadUrl, { method: "HEAD" });
+        if (!res.ok) throw new Error("missing");
+      }
       status.textContent = "Download starting — check your notifications.";
       btn.innerHTML = icon.check + " Downloaded";
-      window.location.href = g.downloadUrl;
+      const link = document.createElement("a");
+      link.href = g.downloadUrl;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (remote) toast("Download started — check your notifications.");
     } catch (e) {
       status.textContent = "No APK attached to this demo build.";
       btn.innerHTML = icon.info + " Demo only";
@@ -518,7 +545,7 @@
     set("[data-g='short']", g.short);
     set("[data-g='description']", g.description);
     set("[data-g='offline']", g.offline || "No connection needed for the core experience — any online features are noted on this page.");
-    set("[data-g='filename']", g.downloadUrl.split("/").pop());
+    set("[data-g='filename']", fileNameOf(g.downloadUrl));
     set("[data-g='sha']", g.sha);
 
     $$("[data-g='reviews']").forEach((box) => {
@@ -692,6 +719,25 @@
     );
   }
 
+  /* ---------- donation button --------------------------------------------- */
+  function initDonate() {
+    const btn = $("#donateBtn");
+    if (!btn) return;
+    const url = typeof SUPPORT_URL !== "undefined" ? String(SUPPORT_URL).trim() : "";
+    if (url) {
+      btn.href = url;
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      $$("[data-donate-coming]").forEach((el) => (el.hidden = true));
+      return;
+    }
+    btn.setAttribute("aria-disabled", "true");
+    on(btn, "click", (e) => {
+      e.preventDefault();
+      toast("Donation page coming soon — thank you for supporting CJY STUDIOS!", "info");
+    });
+  }
+
   /* ---------- newsletter / contact forms --------------------------------- */
   function initForms() {
     $$("[data-toast-form]").forEach((form) =>
@@ -775,6 +821,7 @@
     initTabs();
     initAccordions();
     initDemos();
+    initDonate();
     initForms();
     initToTop();
     initYear();

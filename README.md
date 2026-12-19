@@ -55,7 +55,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Two ways to play" section (browser play vs APK install), newsletter CTA |
+| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Two ways to play" section (browser play vs APK install), "Support the studio" donation section |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
@@ -103,7 +103,7 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   isNew: true,                   // shows the green "New" badge
   c1: "#14b8a6", c2: "#0ea5e9",  // cover gradient colours
   glyph: "∑",                    // big symbol on the cover (or swap for an <img> yourself)
-  downloadUrl: "apk/my-app-1.0.0.apk",
+  downloadUrl: "https://github.com/CJY5011/cjy-studios/releases/download/v1.0.0/my-app-1.0.0.apk", // or "apk/my-app-1.0.0.apk"
   sha: "paste the real SHA-256 here",
   short: "Short summary used by the release page.",
   description: "Longer paragraph in the Overview tab.",
@@ -114,21 +114,31 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
 }
 ```
 
-### Attach real APK files
-1. Drop your signed `.apk` into the **`apk/`** folder.
-2. Make sure `downloadUrl` in `data.js` matches the file name exactly (case-sensitive on most hosts).
+### Attach real APK files (GitHub Releases or local `/apk`)
+GitHub Releases is the recommended way to host APKs. Create a release in your GitHub repo, upload the signed `.apk` as a release asset, then point `downloadUrl` at the **direct asset URL**:
+
+```
+https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.apk
+```
+
+The site downloads that URL in place (via a hidden link, no redirect to GitHub), shows an **Official release build** notice, and skips the demo fallback. You can also keep a small APK locally by dropping it into **`apk/`** and setting `downloadUrl` to `apk/<file>.apk`.
+
+1. Create the release and upload the APK (e.g. `gh release create v1.0.0 my-app.apk --repo <owner>/<repo>`).
+2. Set `downloadUrl` in `data.js` to the direct release asset URL, or to the local `/apk/` path.
 3. Update `sha` with the real SHA-256 hash:
-   - Windows: `certutil -hashfile apk\my-game-1.0.0.apk SHA256`
-   - macOS/Linux: `sha256sum apk/my-game-1.0.0.apk`
-4. The download modal already shows a "Demo build" notice — once a real file is reachable, the button starts the download automatically. You can delete the demo notice in `app.js` → `downloadModal()` when you go live.
+   - Windows: `certutil -hashfile my-app.apk SHA256`
+   - macOS/Linux: `sha256sum my-app.apk`
+   - GitHub releases also show the digest on the release asset if uploaded via `gh`.
+4. Placeholder entries whose `downloadUrl` points to a missing local file still show the "Demo build" notice. Once a real file or release URL is reachable, the download starts right from the site.
 
 ### Change text, links, socials
 Everything is plain HTML. Placeholders to replace before launch:
+- Donation button on the home page — set `SUPPORT_URL` at the top of `assets/js/data.js` to your Buy Me a Coffee page URL. While it is empty the button shows a "coming soon" notice.
 - Email `hello@cjystudios.example` (about, privacy, terms)
 - Social links `href="#"` in `index.html` footer
 - Press kit button on `about.html`
-- Stats on the about page (9 releases, 290K+ downloads, etc.)
-- The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app
+- Stats on the about page (10 releases, 290K+ downloads, etc.)
+- The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app. **Grandma's Flowers V0.3** is live in the catalogue and downloads from its GitHub Release asset.
 
 ### Change colours / fonts
 All design tokens are at the top of **`assets/css/style.css`** under `:root` (the **midnight** theme) and `[data-theme="sunset"]` (the **sunset** theme). Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on midnight, `#5B1F0D` on sunset). The drifting background blobs and bubbles are coloured by `--blob-*` and `--bubble-*` in the same two blocks.
@@ -200,9 +210,9 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 
 | Feature | Current state | To make it real |
 |---|---|---|
-| APK download button | Shows progress, then a "Demo build" toast because `/apk/*.apk` doesn't exist yet | Add real APKs to `/apk/`, update `data.js` |
-| Newsletter form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or Netlify Forms — replace the `data-toast-form` handler |
-| Contact form | Same | Same, or a `mailto:` link |
+| APK download button | Grandma's Flowers downloads from its GitHub Release; the other catalogue entries still show a "Demo build" toast because their `/apk/*.apk` files don't exist yet | Upload real APKs or create GitHub Releases and update `data.js` |
+| Donation button | Shows a "coming soon" notice because `SUPPORT_URL` in `data.js` is empty | Create a Buy Me a Coffee page and paste its URL into `SUPPORT_URL` |
+| Contact form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or a `mailto:` link |
 | Press kit button | Placeholder link | Link to a PDF/ZIP |
 | Legal pages | Generic starter text | Review/adapt for your one-person studio |
 | Social links | `#` | Paste your real URLs |
@@ -211,8 +221,8 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 ### Sample content written for the layout (replace with your real details)
 These were invented so the pages look complete. They are **not** claims about CJY STUDIOS yet:
 
-- **Release catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …) plus the Math & Additional Math Generator app, with placeholder versions, ratings, sizes, download counts, reviews and changelogs. Keep the ones that are yours, edit or delete the rest.
-- **Stats** — "9 releases", "290K+ downloads", "2019 building since" on the about page.
+- **Release catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …) plus the Math & Additional Math Generator app, with placeholder versions, ratings, sizes, download counts, reviews and changelogs. **Grandma's Flowers V0.3** is a real entry whose `downloadUrl` points to its GitHub Release asset (`CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`). Keep the ones that are yours, edit or delete the rest.
+- **Stats** — "10 releases", "290K+ downloads", "2019 building since" on the about page.
 - **Timeline & maker** on `about.html` — the 2019–2026 milestones and the single CJY maker card.
 - **Reviews** — shown on each release page come from the `reviews` array in `data.js`.
 - **Contact email** — `hello@cjystudios.example` everywhere.
