@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="sunset">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#08080c">
+  <meta name="theme-color" content="#fff0dd">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -21,11 +21,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('cjy-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>(function(){document.documentElement.classList.add('js');var h=new Date().getHours(),p=(h>=19||h<6)?'midnight':'sunset',t=p;try{localStorage.removeItem('cjy-theme');var s=sessionStorage.getItem('cjy-theme-preview');if(s){var o=JSON.parse(s);if(o&&o.period===p&&(o.theme==='sunset'||o.theme==='midnight'))t=o.theme;}}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='midnight'?'#070a1a':'#fff0dd');})();</script>
 </head>
 <body>
 
-<div class="page-glow" aria-hidden="true"></div>
+<div class="page-glow" aria-hidden="true">
+  <span class="glow-blob blob-1"></span>
+  <span class="glow-blob blob-2"></span>
+  <span class="glow-blob blob-3"></span>
+  <span class="glow-blob blob-4"></span>
+  <span class="glow-bubble bubble-1"></span>
+  <span class="glow-bubble bubble-2"></span>
+  <span class="glow-bubble bubble-3"></span>
+  <span class="glow-bubble bubble-4"></span>
+  <span class="glow-bubble bubble-5"></span>
+  <span class="glow-bubble bubble-6"></span>
+  <span class="glow-bubble bubble-7"></span>
+  <span class="glow-bubble bubble-8"></span>
+</div>
 
 <header class="site-header">
   <div class="container header-inner">

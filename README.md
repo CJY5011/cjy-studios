@@ -71,7 +71,7 @@ CJY STUDIO/
 ├─ assets/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
-│  ├─ js/app.js          ← theme toggle, rendering, search/filter, modals, toasts
+│  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, search/filter, modals, toasts
 │  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
 ├─ favicon.ico
 ├─ apk/                  ← put your real .apk files here
@@ -131,7 +131,7 @@ Everything is plain HTML. Placeholders to replace before launch:
 - The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app
 
 ### Change colours / fonts
-All design tokens are at the top of **`assets/css/style.css`** under `:root` (dark theme) and `[data-theme="light"]`. Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on dark, `#112038` on light).
+All design tokens are at the top of **`assets/css/style.css`** under `:root` (the **midnight** theme) and `[data-theme="sunset"]` (the **sunset** theme). Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on midnight, `#5B1F0D` on sunset). The drifting background blobs and bubbles are coloured by `--blob-*` and `--bubble-*` in the same two blocks.
 
 ### Logo & brand assets
 The CJY monogram (master artwork saved at `tools/logo-source.jpg`) is used as the header/footer lockup and for every icon:
@@ -154,7 +154,7 @@ Header and footer markup for the lockup (same on every page):
 </a>
 ```
 
-`.brand-logo` is an empty span filled with `--logo` and masked by `logo.png`, so it recolours itself for dark/light themes. Below 560px the hairline and "STUDIOS" hide, leaving just the monogram.
+`.brand-logo` is an empty span filled with `--logo` and masked by `logo.png`, so it recolours itself for the midnight/sunset themes. Below 560px the hairline and "STUDIOS" hide, leaving just the monogram.
 If you replace the artwork, overwrite `tools/logo-source.jpg` and regenerate every asset with:
 
 ```powershell
@@ -223,8 +223,10 @@ The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making fre
 
 ## 6. Design system at a glance
 
-- **Dark-first** (default) with a persisted light theme (toggle in the header, saved in `localStorage`).
-- **Accent** `#7C5CFF` violet · **Mint** `#00E0A4` · **Amber** `#FFB020` · **Danger** `#FF4D5E`.
+- **Time-of-day themes (local device time)**: **Sunset** (warm orange) from 06:00 to 18:59, switching automatically to **Midnight** (deep navy) from 19:00 to 05:59. The theme is re-checked every 30 seconds and when the tab regains focus. The header toggle previews the other theme for the current part of the day only; at the next day/night boundary the automatic theme takes over again.
+- **Animated background**: four slow drifting blurred colour blobs and eight rising bubbles behind the content (`.page-glow`), tinted per theme with `--blob-*` / `--bubble-*` tokens. Motion is disabled automatically with `prefers-reduced-motion`.
+- **Sunset palette** `#BF3F0D` burnt orange · `#B02A5E` rose · `#B45309` amber on `#FFF0DD` cream.
+- **Midnight palette** `#7461F5` indigo-violet · `#2EE6B6` mint · `#FFC65C` starlight amber on `#070A1A` navy.
 - **Fonts**: Space Grotesk (display), Inter (body), JetBrains Mono (code) via Google Fonts, with system fallbacks if offline.
 - **Breakpoints**: 1080px (sidebar stacks), 900px (hero stacks), 720px (single column), 420px (compact).
 - **Accessibility**: skip-free focus rings, ARIA labels on icon buttons, focus-trapped modals, keyboard-dismissable (Esc), respects `prefers-reduced-motion`.
