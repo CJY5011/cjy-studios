@@ -6,9 +6,17 @@ No frameworks, no build step, no server, no tracking. Just HTML, CSS and a littl
 
 ## Live site
 
-**https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages, deployed with Wrangler, HTTPS included.
+**https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages with automatic GitHub deployments, HTTPS included.
 
-> The Cloudflare copy is a manual upload (it is not linked to a Git repo yet). After editing files locally, re-deploy using the commands below. (The earlier Netlify copy and its Netlify account were deleted on 2026-12-19.)
+- Source repository: **https://github.com/CJY5011/cjy-studios**
+- Every push to `main` triggers a Cloudflare Pages production deployment from the repo root (no build command; output directory `/`).
+- Cloudflare Pages strips `.html` from URLs (`/games.html` → 308 → `/games`), so the canonical address is the clean form. `game.html` is served at `/game` and its JavaScript redirect to `product.html` still runs. `404.html` is picked up automatically.
+- APK downloads can be hosted on GitHub Releases: set `downloadUrl` in `data.js` to the direct release asset URL and the site downloads it in place. **Grandma's Flowers V0.3** uses `https://github.com/CJY5011/Grandmas-Flowers-V0.1/releases/download/v0.3/GrandmasFlowers.apk`.
+- The earlier Netlify copy and its Netlify account were deleted on 2026-12-19.
+
+### Manual fallback deploy to Cloudflare Pages (Wrangler)
+
+Automatic deployments are connected to GitHub. If you ever need to upload a build directly instead, run this from the project folder in PowerShell (`npx.cmd` avoids the PowerShell script-execution policy blocking `npx`):
 
 ### Re-deploy to Cloudflare Pages (Wrangler)
 
