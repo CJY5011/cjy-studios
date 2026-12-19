@@ -498,7 +498,7 @@
         box.innerHTML =
           '<div class="card card-flat" style="grid-column:1/-1">' +
             "<h4>No reviews yet</h4>" +
-            '<p class="text-sm mt-2">' + g.title + " hasn't been reviewed yet. Check back after launch — we only publish reviews from verified users.</p>" +
+            '<p class="text-sm mt-2">' + g.title + " hasn't been reviewed yet. Check back after launch — I only publish reviews from verified users.</p>" +
           "</div>";
       }
     });

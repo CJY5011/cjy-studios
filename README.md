@@ -1,6 +1,6 @@
 # CJY STUDIOS — Website
 
-A free, static, dependency-free website for **CJY STUDIOS** — an indie studio making free games for Android & PC, plus useful apps. Visitors can browse every release in one library (games and apps, such as the Math & Additional Math Generator) and download Android builds as APK files.
+A free, static, dependency-free website for **CJY STUDIOS** — the one-person indie studio of CJY, making free games for Android & PC, plus practical applications. Visitors can browse every release in one library (games and applications, such as the Math & Additional Math Generator) and download Android builds as APK files.
 
 No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
 
@@ -55,12 +55,12 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, featured releases, "why us", "More than games" app spotlight, latest releases, 3-step install explainer, newsletter CTA |
+| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, latest releases, 3-step install explainer, newsletter CTA |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
-| `about.html` | **Studio** | Story, values, timeline, team, contact form, press kit |
+| `about.html` | **About** | Story, values, timeline, maker (CJY), contact form, press kit |
 | `privacy.html`, `terms.html` | Legal | Starter policies you should review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
@@ -127,7 +127,7 @@ Everything is plain HTML. Placeholders to replace before launch:
 - Email `hello@cjystudios.example` (about, privacy, terms)
 - Social links `href="#"` in `index.html` footer
 - Press kit button on `about.html`
-- Stats on the home hero and about page (9 releases, 290K+ downloads, etc.)
+- Stats on the about page (9 releases, 290K+ downloads, etc.)
 - The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app
 
 ### Change colours / fonts
@@ -204,20 +204,20 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 | Newsletter form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or Netlify Forms — replace the `data-toast-form` handler |
 | Contact form | Same | Same, or a `mailto:` link |
 | Press kit button | Placeholder link | Link to a PDF/ZIP |
-| Legal pages | Generic starter text | Review/adapt for your studio |
+| Legal pages | Generic starter text | Review/adapt for your one-person studio |
 | Social links | `#` | Paste your real URLs |
 | Screenshots | Generated gradients with labels | Replace the `.shot` placeholders with real `<img>` tags in `data.js`/`app.js` |
 
 ### Sample content written for the layout (replace with your real details)
-These were invented so the pages look complete. They are **not** claims about your studio yet:
+These were invented so the pages look complete. They are **not** claims about CJY STUDIOS yet:
 
 - **Release catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …) plus the Math & Additional Math Generator app, with placeholder versions, ratings, sizes, download counts, reviews and changelogs. Keep the ones that are yours, edit or delete the rest.
-- **Stats** — "9 releases", "290K+ downloads", "2019 founded" on the home and studio pages.
-- **Timeline & team** on `about.html` — the 2019–2026 milestones and the four team cards.
+- **Stats** — "9 releases", "290K+ downloads", "2019 building since" on the about page.
+- **Timeline & maker** on `about.html` — the 2019–2026 milestones and the single CJY maker card.
 - **Reviews** — shown on each release page come from the `reviews` array in `data.js`.
 - **Contact email** — `hello@cjystudios.example` everywhere.
 
-The copy describes CJY STUDIOS as an **indie studio making free games for Android & PC, plus useful apps** — edit any sentence in the HTML if you want different wording.
+The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making free games for Android & PC, plus practical applications** — edit any sentence in the HTML if you want different wording.
 
 ---
 
