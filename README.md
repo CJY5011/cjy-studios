@@ -6,14 +6,14 @@ No frameworks, no build step, no server, no tracking. Just HTML, CSS and a littl
 
 ## Live site
 
-**https://cjy-studios.pages.dev/** — free hosting on Cloudflare Pages, connected to the GitHub repo and deployed automatically on every push to `main`.
+**https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages, connected to the GitHub repo and deployed automatically on every push to `main`.
 
 - Source repository: **https://github.com/CJY5011/cjy-studios**
-- Cloudflare Pages project: `cjy-studios` (connected to GitHub, production branch `main`, no build command, build output directory `/`).
+- Cloudflare Pages project: `cjystudios` (connected to GitHub, production branch `main`, no build command, build output directory `/`).
 - Each push to `main` triggers a production deployment; pull requests and branches get preview URLs.
 - Cloudflare Pages strips `.html` from URLs (`/games.html` → 308 → `/games`), so the canonical address is the clean form. `game.html` is served at `/game` and its JavaScript redirect to `product.html` still runs. `404.html` is picked up automatically.
 - APK downloads can be hosted on GitHub Releases: set `downloadUrl` in `data.js` to the direct release asset URL and the site downloads it in place. **Grandma's Flowers V0.3** uses `https://github.com/CJY5011/Grandmas-Flowers-V0.1/releases/download/v0.3/GrandmasFlowers.apk`.
-- To attach a custom domain later: Cloudflare dashboard → Workers & Pages → `cjy-studios` → Custom domains → Set up a domain.
+- To attach a custom domain later: Cloudflare dashboard → Workers & Pages → `cjystudios` → Custom domains → Set up a domain.
 - After connecting Git integration, this project cannot be switched to Direct Upload; deploy changes by pushing to `main`.
 - The earlier Netlify copy and its Netlify account were deleted on 2026-12-19.
 
@@ -182,7 +182,7 @@ Any static host works. Pick one:
 3. Free account lets you rename the site, add a custom domain and update by re-dragging.
 
 ### Cloudflare Pages / Vercel
-- **Cloudflare Pages**: already live at `https://cjy-studios.pages.dev/` and connected to GitHub. Every push to `main` deploys automatically. Build command: none. Output directory: `/`.
+- **Cloudflare Pages**: already live at `https://cjystudios.pages.dev/` and connected to GitHub. Every push to `main` deploys automatically. Build command: none. Output directory: `/`.
 - **Vercel**: New Project → import the repo → Framework preset: *Other* → no build command → output `.`.
 
 ### Custom domain
