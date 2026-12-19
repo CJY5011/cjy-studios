@@ -1,6 +1,6 @@
 # CJY STUDIOS — Website
 
-A free, static, dependency-free website for **CJY STUDIOS** — an indie studio making free games for Android & PC, plus useful apps. Visitors can browse every release in one library (games and apps, such as the Math & Additional Math Generator) and download Android builds as APK files. It includes a full UI kit page so you can see every component and layout before deciding what to change.
+A free, static, dependency-free website for **CJY STUDIOS** — an indie studio making free games for Android & PC, plus useful apps. Visitors can browse every release in one library (games and apps, such as the Math & Additional Math Generator) and download Android builds as APK files.
 
 No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
 
@@ -61,14 +61,13 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
 | `about.html` | **Studio** | Story, values, timeline, team, contact form, press kit |
-| `styleguide.html` | **UI Kit** ⭐ | Every colour, type style, button, badge, form control, card, navigation pattern, feedback state, data table, layout grid and spacing token — all interactive |
 | `privacy.html`, `terms.html` | Legal | Starter policies you should review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
 ```
 CJY STUDIO/
 ├─ index.html, games.html, product.html, game.html (redirect), install.html, about.html,
-│  styleguide.html, privacy.html, terms.html, 404.html
+│  privacy.html, terms.html, 404.html
 ├─ assets/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
@@ -129,7 +128,6 @@ Everything is plain HTML. Placeholders to replace before launch:
 - Social links `href="#"` in `index.html` footer
 - Press kit button on `about.html`
 - Stats on the home hero and about page (9 releases, 290K+ downloads, etc.)
-- "9 releases · games & apps" badge on the styleguide if you add/remove releases
 - The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app
 
 ### Change colours / fonts
@@ -232,13 +230,11 @@ The copy describes CJY STUDIOS as an **indie studio making free games for Androi
 - **Accessibility**: skip-free focus rings, ARIA labels on icon buttons, focus-trapped modals, keyboard-dismissable (Esc), respects `prefers-reduced-motion`.
 - **Performance**: zero dependencies, inline SVG icons, CSS-drawn cover art, no images to optimise.
 
-Open **`styleguide.html`** to see every piece live.
-
 ---
 
 ## 7. Suggested next steps
 
-1. Open the site locally and click through every page, especially the **UI Kit**.
+1. Open the site locally and click through every page.
 2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, an app-request form, PC download links alongside APKs).
 3. Add your real APKs + game and app info to `data.js`.
 4. Deploy to GitHub Pages or Netlify Drop.
