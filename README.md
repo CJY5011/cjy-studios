@@ -6,9 +6,33 @@ No frameworks, no build step, no server, no tracking. Just HTML, CSS and a littl
 
 ## Live site
 
+**https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages, deployed with Wrangler, HTTPS included.
 **https://cjystudios.netlify.app/** — free hosting on Netlify, HTTPS included.
 
-> The Netlify copy is a manual upload (it is not linked to a Git repo yet). After editing files locally, re-deploy by dropping the folder/zip onto Netlify. For a clean zip on Windows use `tar.exe -a -c -f site.zip *` from inside the folder — PowerShell's `Compress-Archive` writes backslash paths that Netlify rejects.
+> Both copies are manual uploads (neither is linked to a Git repo yet). After editing files locally, re-deploy using the commands below. For a clean zip on Windows use `tar.exe -a -c -f site.zip *` from inside the folder — PowerShell's `Compress-Archive` writes backslash paths that Netlify rejects.
+
+### Re-deploy to Cloudflare Pages (Wrangler)
+
+Run from the project folder in PowerShell. `npx.cmd` avoids the PowerShell script-execution policy blocking `npx`:
+
+```powershell
+# 1. Build a clean upload folder (site files only — no .git, tools or README)
+$stage = Join-Path $env:TEMP "cjy-pages-upload"
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $stage, "$stage\assets", "$stage\apk" | Out-Null
+Copy-Item *.html, favicon.ico, .nojekyll -Destination $stage
+Copy-Item assets\* -Destination "$stage\assets" -Recurse
+Copy-Item apk\README.txt -Destination "$stage\apk"
+
+# 2. Deploy to the existing Cloudflare Pages project "cjystudios"
+$env:WRANGLER_HIDE_BANNER = "true"
+npx.cmd --yes wrangler pages deploy $stage --project-name cjystudios --branch main
+```
+
+- First-time setup on a new machine: `npx.cmd --yes wrangler login`, then `npx.cmd --yes wrangler pages project create cjystudios --production-branch main` (or create the project once in the Cloudflare dashboard). Credentials live in `%APPDATA%\xdg.config\.wrangler\config\default.toml`; `.wrangler/` in this folder is only a local cache (ignored by Git).
+- Wrangler uploads the project's `main` branch to production, so the deploy lands on **https://cjystudios.pages.dev/**; each deploy also gets an immutable preview URL like `https://<hash>.cjystudios.pages.dev`.
+- Cloudflare Pages strips `.html` from URLs (`/games.html` → 308 → `/games`), so the canonical address is the clean form. `game.html` is served at `/game` and its JavaScript redirect to `product.html` still runs. `404.html` is picked up automatically.
+- To attach a custom domain later: Cloudflare dashboard → Workers & Pages → `cjystudios` → Custom domains → Set up a domain.
 
 ---
 
@@ -167,7 +191,7 @@ Any static host works. Pick one:
 3. Free account lets you rename the site, add a custom domain and update by re-dragging.
 
 ### Cloudflare Pages / Vercel
-- **Cloudflare Pages**: Workers & Pages → Create → Pages → *Direct Upload* (or connect Git). Build command: none. Output directory: `/`.
+- **Cloudflare Pages**: already live at `https://cjystudios.pages.dev/` — see the Wrangler re-deploy commands at the top. In the dashboard: Workers & Pages → Create → Pages → *Direct Upload* (or connect Git). Build command: none. Output directory: `/`.
 - **Vercel**: New Project → import the repo → Framework preset: *Other* → no build command → output `.`.
 
 ### Custom domain
