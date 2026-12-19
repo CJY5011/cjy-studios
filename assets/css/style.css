@@ -570,6 +570,23 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   z-index: 2;
   backdrop-filter: blur(8px);
 }
+.game-card-badges {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-card-badges .badge {
+  background: rgba(8, 8, 14, 0.62);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.game-card-badges .badge-accent { color: #d2c6ff; }
+.game-card-badges .badge-mint { color: #7df5d2; }
 .game-card-fav {
   position: absolute;
   top: 20px;
@@ -1000,6 +1017,51 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .cta-panel h2 { max-width: 20ch; }
 .newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 480px; margin-top: 26px; }
 .newsletter-form .input { flex: 1 1 220px; }
+
+/* ---------- 12b. Beyond games (app spotlight on the home page) ---------- */
+.beyond-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+.app-preview {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(20, 184, 166, 0.16), transparent 55%),
+    var(--surface);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.app-preview-screen {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  gap: 14px;
+}
+.app-preview-q {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+.app-preview-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.app-opt {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+.app-opt.is-correct {
+  border-color: rgba(0, 224, 164, 0.45);
+  background: var(--mint-soft);
+  color: var(--text);
+}
 
 /* ---------- 13. Forms --------------------------------------------------- */
 .field { display: flex; flex-direction: column; gap: 7px; }
@@ -1716,6 +1778,7 @@ tbody tr:hover td { background: var(--surface-2); color: var(--text); }
   .phone-float.f2 { bottom: 12%; right: 4%; }
   .hero-stats { gap: 28px; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beyond-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .game-hero-inner { grid-template-columns: 120px 1fr; }
   .game-hero-icon { font-size: 44px; border-radius: 20px; }
@@ -1753,6 +1816,7 @@ tbody tr:hover td { background: var(--surface-2); color: var(--text); }
   .brand { gap: 0; }
   .brand-divider, .brand-text { display: none; }
   .brand-logo { width: 51px; height: 30px; }
+  .app-preview-opts { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 420px) {

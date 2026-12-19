@@ -108,18 +108,21 @@
   function cardHTML(g, opts) {
     opts = opts || {};
     const isList = opts.list ? " is-list" : "";
+    const badges = [];
+    if (g.type === "App") badges.push('<span class="badge badge-accent">App</span>');
+    if (g.isNew) badges.push('<span class="badge badge-mint badge-dot">New</span>');
     return (
       '<article class="game-card reveal' + isList + '" data-id="' + g.id + '">' +
         '<div class="game-card-media">' +
-          '<a class="game-card-cover-link" href="game.html?id=' + g.id + '" aria-label="View ' + g.title + '">' +
+          '<a class="game-card-cover-link" href="product.html?id=' + g.id + '" aria-label="View ' + g.title + '">' +
             '<div class="cover" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="cover-glyph">' + g.glyph + "</span></div>" +
           "</a>" +
-          (g.isNew ? '<span class="badge badge-mint badge-dot game-card-badge">New</span>' : "") +
+          (badges.length ? '<div class="game-card-badges">' + badges.join("") + "</div>" : "") +
           '<button class="game-card-fav" type="button" data-fav="' + g.id + '" aria-label="Save ' + g.title + '" aria-pressed="false">' + icon.heart + "</button>" +
         "</div>" +
         '<div class="game-card-body">' +
           '<div class="game-card-top">' +
-            '<h3 class="game-card-title"><a href="game.html?id=' + g.id + '">' + g.title + "</a></h3>" +
+            '<h3 class="game-card-title"><a href="product.html?id=' + g.id + '">' + g.title + "</a></h3>" +
             '<span class="rating">' + icon.star + g.rating.toFixed(1) + "</span>" +
           "</div>" +
           '<p class="game-card-tag">' + g.tagline + "</p>" +
@@ -128,7 +131,7 @@
             '<span class="dot"></span><span>v' + g.version + "</span>" +
             '<span class="dot"></span><span>' + g.size + "</span>" +
           "</div>" +
-          '<a class="btn btn-download" href="game.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
+          '<a class="btn btn-download" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
         "</div>" +
       "</article>"
     );
@@ -326,7 +329,7 @@
     }
   }
 
-  /* ---------- games library page ----------------------------------------- */
+  /* ---------- library page (games + apps) -------------------------------- */
   function initLibrary() {
     const grid = $("#libraryGrid");
     if (!grid) return;
@@ -336,12 +339,17 @@
     const countEl = $("#libCount");
     const emptyEl = $("#libEmpty");
     const chips = $$("[data-genre]", $("#genreChips") || document);
+    const typeChips = $$("[data-type]", $("#typeChips") || document);
     const viewBtns = $$("[data-view]", $("#viewToggle") || document);
 
     const params = new URLSearchParams(location.search);
+    const rawType = (params.get("type") || "all").toLowerCase();
+    const startType = rawType === "game" || rawType === "games" ? "Game" : rawType === "app" || rawType === "apps" ? "App" : "All";
+    const startGenre = params.get("genre") || "All";
     const state = {
       q: params.get("q") || "",
-      genre: params.get("genre") || "All",
+      type: startType,
+      genre: GENRES.includes(startGenre) || startGenre === "All" ? startGenre : "All",
       sort: params.get("sort") || "featured",
       view: "grid",
     };
@@ -349,6 +357,7 @@
     if (searchInput) searchInput.value = state.q;
     if (sortSelect) sortSelect.value = state.sort;
     chips.forEach((c) => c.classList.toggle("is-active", c.dataset.genre === state.genre));
+    typeChips.forEach((c) => c.classList.toggle("is-active", c.dataset.type === state.type));
 
     function apply() {
       let list = GAMES.slice();
@@ -356,9 +365,10 @@
 
       if (q) {
         list = list.filter((g) =>
-          (g.title + " " + g.tagline + " " + g.genre + " " + g.tags.join(" ")).toLowerCase().includes(q)
+          (g.title + " " + g.type + " " + g.tagline + " " + g.genre + " " + g.tags.join(" ") + " " + (g.short || "") + " " + (g.description || "") + " " + (g.features || []).join(" ")).toLowerCase().includes(q)
         );
       }
+      if (state.type !== "All") list = list.filter((g) => g.type === state.type);
       if (state.genre !== "All") list = list.filter((g) => g.genre === state.genre);
 
       switch (state.sort) {
@@ -376,7 +386,7 @@
       grid.style.display = state.view === "list" ? "flex" : "";
       if (state.view === "list") grid.style.flexDirection = "column";
 
-      if (countEl) countEl.textContent = list.length + (list.length === 1 ? " game" : " games");
+      if (countEl) countEl.textContent = list.length + (list.length === 1 ? " result" : " results");
       if (emptyEl) emptyEl.hidden = list.length !== 0;
 
       bindFavourites(grid);
@@ -396,6 +406,15 @@
       })
     );
 
+    typeChips.forEach((chip) =>
+      on(chip, "click", () => {
+        typeChips.forEach((c) => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        state.type = chip.dataset.type;
+        apply();
+      })
+    );
+
     viewBtns.forEach((btn) =>
       on(btn, "click", () => {
         viewBtns.forEach((b) => b.classList.remove("is-active"));
@@ -406,17 +425,18 @@
     );
 
     on($("#libReset"), "click", () => {
-      state.q = ""; state.genre = "All"; state.sort = "featured";
+      state.q = ""; state.type = "All"; state.genre = "All"; state.sort = "featured";
       if (searchInput) searchInput.value = "";
       if (sortSelect) sortSelect.value = "featured";
       chips.forEach((c) => c.classList.toggle("is-active", c.dataset.genre === "All"));
+      typeChips.forEach((c) => c.classList.toggle("is-active", c.dataset.type === "All"));
       apply();
     });
 
     apply();
   }
 
-  /* ---------- game detail page ------------------------------------------- */
+  /* ---------- release detail page (game or app) -------------------------- */
   function initGameDetail() {
     const page = $("#gameDetail");
     if (!page) return;
@@ -440,6 +460,7 @@
     }
     set("[data-g='glyph']", g.glyph);
     set("[data-g='title']", g.title);
+    set("[data-g='type']", g.type || "Game");
     set("[data-g='tagline']", g.tagline);
     set("[data-g='genre']", g.genre);
     set("[data-g='version']", "v" + g.version);
@@ -450,8 +471,37 @@
     set("[data-g='updated']", CJY.formatDate(g.updated));
     set("[data-g='short']", g.short);
     set("[data-g='description']", g.description);
+    set("[data-g='offline']", g.offline || "No connection needed for the core experience — any online features are noted on this page.");
     set("[data-g='filename']", g.downloadUrl.split("/").pop());
     set("[data-g='sha']", g.sha);
+
+    $$("[data-g='reviews']").forEach((box) => {
+      if (g.reviews && g.reviews.length) {
+        box.innerHTML = g.reviews
+          .map((r) => {
+            const stars = Math.max(0, Math.min(5, Math.round(r.rating)));
+            return (
+              '<div class="card card-flat">' +
+                '<div class="row" style="gap:14px;flex-wrap:nowrap">' +
+                  '<div class="brand-mark" style="width:42px;height:42px;border-radius:50%' +
+                    (r.accent ? ";background:linear-gradient(145deg," + r.accent + ",#0f8f75)" : "") + '">' + r.initials + "</div>" +
+                  '<div><strong class="text-sm">' + r.name + '</strong>' +
+                  '<div class="rating text-xs">' + "★".repeat(stars) + "☆".repeat(5 - stars) + " " + Number(r.rating).toFixed(1) + "</div></div>" +
+                "</div>" +
+                '<p class="text-sm mt-4">"' + r.text + '"</p>' +
+                '<p class="text-xs muted mt-3">' + r.when + "</p>" +
+              "</div>"
+            );
+          })
+          .join("");
+      } else {
+        box.innerHTML =
+          '<div class="card card-flat" style="grid-column:1/-1">' +
+            "<h4>No reviews yet</h4>" +
+            '<p class="text-sm mt-2">' + g.title + " hasn't been reviewed yet. Check back after launch — we only publish reviews from verified users.</p>" +
+          "</div>";
+      }
+    });
 
     $$("[data-g='tags']").forEach((box) => {
       box.innerHTML = g.tags.map((t) => '<span class="badge">' + t + "</span>").join("");
@@ -501,12 +551,14 @@
       }
     });
 
-    // related games
+    // related releases: same category first, then other apps/games, then the rest
     const related = $("#relatedGames");
     if (related) {
       const others = GAMES.filter((x) => x.id !== g.id);
       const sameGenre = others.filter((x) => x.genre === g.genre);
-      const picks = (sameGenre.length ? sameGenre : others).slice(0, 3);
+      const sameType = others.filter((x) => x.type === g.type && x.genre !== g.genre);
+      const rest = others.filter((x) => x.genre !== g.genre && x.type !== g.type);
+      const picks = [...sameGenre, ...sameType, ...rest].slice(0, 3);
       related.innerHTML = picks.map((x) => cardHTML(x)).join("");
       bindFavourites(related);
       observeReveals(related);

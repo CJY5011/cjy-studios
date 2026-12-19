@@ -36,17 +36,17 @@
     </a>
     <nav class="nav" id="primaryNav" aria-label="Primary navigation">
       <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="games.html">Games</a>
+      <a class="nav-link" href="games.html">Library</a>
       <a class="nav-link" href="install.html">Install APK</a>
       <a class="nav-link" href="about.html">Studio</a>
       <a class="nav-link is-active" href="styleguide.html">UI Kit</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="searchToggle" aria-label="Search games" aria-expanded="false">
+      <button class="icon-btn" id="searchToggle" aria-label="Search the library" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
       </button>
       <button class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><span data-theme-icon></span></button>
-      <a class="btn btn-primary btn-sm" href="games.html">Browse games</a>
+      <a class="btn btn-primary btn-sm" href="games.html">Browse library</a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
@@ -57,7 +57,7 @@
       <form role="search">
         <div class="input-group">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-          <input class="input" type="search" name="q" placeholder="Search games, genres or tags…" aria-label="Search games">
+          <input class="input" type="search" name="q" placeholder="Search games, apps, genres or tags…" aria-label="Search the library">
         </div>
         <button class="btn btn-primary" type="submit">Search</button>
       </form>
@@ -83,8 +83,8 @@
       </p>
 
       <div class="row mt-6">
-        <span class="badge badge-accent">8 games</span>
-        <span class="badge">6 page templates</span>
+        <span class="badge badge-accent">9 releases · games &amp; apps</span>
+        <span class="badge">Page templates</span>
         <span class="badge badge-mint badge-dot">Dark + light</span>
         <span class="badge">Responsive to 360px</span>
       </div>
@@ -290,7 +290,7 @@
                 Download APK
               </button>
               <button class="btn btn-outline">
-                All games
+                All releases
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
               <button class="btn btn-primary" disabled>Disabled</button>
@@ -338,10 +338,15 @@
           </div>
 
           <div class="demo-box mt-4">
-            <div class="demo-label">Filter chips</div>
+            <div class="demo-label">Filter chips (type row + category row, as used in the library)</div>
             <div class="demo-row">
-              <button class="chip is-active">All genres</button>
-              <button class="chip">Action</button>
+              <button class="chip is-active">Everything</button>
+              <button class="chip">Games</button>
+              <button class="chip">Apps</button>
+            </div>
+            <div class="demo-row mt-2">
+              <button class="chip is-active">All categories</button>
+              <button class="chip">Education</button>
               <button class="chip">Puzzle</button>
               <button class="chip">Racing</button>
             </div>
@@ -381,7 +386,7 @@
                 <label class="label" for="sg-search">Search</label>
                 <div class="input-group">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-                  <input class="input" id="sg-search" type="search" placeholder="Search games…">
+                  <input class="input" id="sg-search" type="search" placeholder="Search games, apps, topics or tags…">
                 </div>
               </div>
               <div class="field">
@@ -440,32 +445,35 @@
             <span class="sg-index">06</span>
             <h2>Cards</h2>
           </div>
-          <p class="lead" style="font-size:.95rem">The game card is the workhorse of the site — it appears on the home page, library and related sections.</p>
+          <p class="lead" style="font-size:.95rem">The release card is the workhorse of the site — it appears on the home page, library and related sections, and works for both games and apps. App releases get an <span class="mono">App</span> badge alongside <span class="mono">New</span>.</p>
 
           <div class="grid grid-3 mt-6">
-            <!-- Static example of the game card markup -->
+            <!-- Static example of the release card markup -->
             <article class="game-card">
               <div class="game-card-media">
-                <a class="game-card-cover-link" href="game.html?id=neon-drift" aria-label="View Neon Drift">
-                  <div class="cover" style="--c1:#7c5cff;--c2:#00e0a4"><span class="cover-glyph">◈</span></div>
+                <a class="game-card-cover-link" href="product.html?id=math-additional-math-generator" aria-label="View Math &amp; Additional Math Generator">
+                  <div class="cover" style="--c1:#14b8a6;--c2:#0ea5e9"><span class="cover-glyph">∑</span></div>
                 </a>
-                <span class="badge badge-mint badge-dot game-card-badge">New</span>
-                <button class="game-card-fav" type="button" aria-label="Save Neon Drift">
+                <div class="game-card-badges">
+                  <span class="badge badge-accent">App</span>
+                  <span class="badge badge-mint badge-dot">New</span>
+                </div>
+                <button class="game-card-fav" type="button" aria-label="Save Math &amp; Additional Math Generator">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 </button>
               </div>
               <div class="game-card-body">
                 <div class="game-card-top">
-                  <h3 class="game-card-title"><a href="game.html?id=neon-drift">Neon Drift</a></h3>
-                  <span class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.8</span>
+                  <h3 class="game-card-title"><a href="product.html?id=math-additional-math-generator">Math &amp; Additional Math Generator</a></h3>
+                  <span class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.9</span>
                 </div>
-                <p class="game-card-tag">Hyper-speed arcade racing through a synthwave city.</p>
+                <p class="game-card-tag">Endless Math and Additional Math practice, drawn from curricula around the world.</p>
                 <div class="game-card-meta">
-                  <span class="badge">Racing</span>
-                  <span class="dot"></span><span>v2.4.1</span>
-                  <span class="dot"></span><span>64 MB</span>
+                  <span class="badge">Education</span>
+                  <span class="dot"></span><span>v1.2.0</span>
+                  <span class="dot"></span><span>28 MB</span>
                 </div>
-                <a class="btn btn-download" href="game.html?id=neon-drift">Download APK</a>
+                <a class="btn btn-download" href="product.html?id=math-additional-math-generator">Download APK</a>
               </div>
             </article>
 
@@ -489,13 +497,13 @@
             <div class="demo-label">List variant (library "list view")</div>
             <article class="game-card is-list">
               <div class="game-card-media">
-                <a class="game-card-cover-link" href="game.html?id=skyfall-tactics">
+                <a class="game-card-cover-link" href="product.html?id=skyfall-tactics">
                   <div class="cover" style="--c1:#3fa9ff;--c2:#7c5cff"><span class="cover-glyph">❖</span></div>
                 </a>
               </div>
               <div class="game-card-body">
                 <div class="game-card-top">
-                  <h3 class="game-card-title"><a href="game.html?id=skyfall-tactics">Skyfall Tactics</a></h3>
+                  <h3 class="game-card-title"><a href="product.html?id=skyfall-tactics">Skyfall Tactics</a></h3>
                   <span class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.7</span>
                 </div>
                 <p class="game-card-tag">Turn-based skirmishes above the clouds. 15-minute battles, 24 units, no ads.</p>
@@ -505,7 +513,7 @@
                   <span class="dot"></span><span>96 MB</span>
                   <span class="dot"></span><span>19K downloads</span>
                 </div>
-                <a class="btn btn-download" href="game.html?id=skyfall-tactics">Download APK</a>
+                <a class="btn btn-download" href="product.html?id=skyfall-tactics">Download APK</a>
               </div>
             </article>
           </div>
@@ -524,7 +532,7 @@
             <nav class="breadcrumb">
               <a href="index.html">Home</a>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-              <a href="games.html">Games</a>
+              <a href="games.html">Library</a>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               <span class="current">Neon Drift</span>
             </nav>
@@ -542,7 +550,7 @@
                 <p class="text-sm">The default tab. Panels swap instantly with no page reload and no layout shift.</p>
               </div>
               <div class="tab-panel" data-panel="t2" hidden>
-                <p class="text-sm">Second panel — used on game pages for release notes.</p>
+                <p class="text-sm">Second panel - used on release pages for release notes.</p>
               </div>
               <div class="tab-panel" data-panel="t3" hidden>
                 <p class="text-sm">Third panel — curated player reviews.</p>
@@ -650,8 +658,9 @@
 
           <div class="table-wrap mt-6">
             <table>
-              <thead><tr><th>Game</th><th>Genre</th><th>Version</th><th>Size</th><th>Rating</th></tr></thead>
+              <thead><tr><th>Release</th><th>Category</th><th>Version</th><th>Size</th><th>Rating</th></tr></thead>
               <tbody>
+                <tr><td>Math &amp; Additional Math Generator <span class="badge badge-accent" style="margin-left:6px">App</span></td><td>Education</td><td>1.2.0</td><td>28 MB</td><td>4.9</td></tr>
                 <tr><td>Neon Drift</td><td>Racing</td><td>2.4.1</td><td>64 MB</td><td>4.8</td></tr>
                 <tr><td>Pixel Vanguard</td><td>Action</td><td>1.9.0</td><td>38 MB</td><td>4.6</td></tr>
                 <tr><td>Skyfall Tactics</td><td>Strategy</td><td>3.1.0</td><td>96 MB</td><td>4.7</td></tr>
@@ -743,7 +752,7 @@
           </div>
 
           <div class="demo-box mt-4">
-            <div class="demo-label">Two-column: content + sticky sidebar (game page pattern)</div>
+            <div class="demo-label">Two-column: content + sticky sidebar (release page pattern)</div>
             <div class="detail-layout" style="gap:20px">
               <div class="card">
                 <h4>Main column</h4>
@@ -771,7 +780,7 @@
 
               <div class="row-between">
                 <code class="mono text-xs">.grid.grid-3</code>
-                <span class="text-xs muted">Feature / game cards</span>
+                <span class="text-xs muted">Feature / release cards</span>
               </div>
               <div class="grid grid-3" style="gap:8px">
                 <div class="skeleton" style="height:48px"></div><div class="skeleton" style="height:48px"></div><div class="skeleton" style="height:48px"></div>
@@ -808,7 +817,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
               </div>
               <h3 class="mt-2">No results</h3>
-              <p class="text-sm mt-2">No games match that filter.</p>
+              <p class="text-sm mt-2">No releases match that filter.</p>
               <button class="btn btn-outline mt-4">Clear filters</button>
             </div>
 
@@ -817,8 +826,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </div>
               <h3 class="mt-2">Nothing downloaded yet</h3>
-              <p class="text-sm mt-2">Games you save will appear here.</p>
-              <a class="btn btn-primary mt-4" href="games.html">Browse games</a>
+              <p class="text-sm mt-2">Releases you save will appear here.</p>
+              <a class="btn btn-primary mt-4" href="games.html">Browse library</a>
             </div>
           </div>
         </section>
@@ -839,7 +848,7 @@
                 <tr><td class="mono">--container</td><td>1200px</td><td>Max content width</td></tr>
                 <tr><td class="mono">--header-h</td><td>72px / 64px</td><td>Sticky header height</td></tr>
                 <tr><td class="mono">--radius</td><td>14px</td><td>Inputs, small cards</td></tr>
-                <tr><td class="mono">--radius-lg</td><td>22px</td><td>Panels, game cards</td></tr>
+                <tr><td class="mono">--radius-lg</td><td>22px</td><td>Panels, release cards</td></tr>
                 <tr><td class="mono">--radius-pill</td><td>999px</td><td>Buttons, chips, badges</td></tr>
                 <tr><td class="mono">--ease</td><td>cubic-bezier(.22,.61,.36,1)</td><td>All motion</td></tr>
               </tbody>
@@ -876,7 +885,7 @@
           <div class="card mt-6" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between">
             <div>
               <h4>That's the whole system.</h4>
-              <p class="text-sm mt-2">Six page templates use these pieces: home, library, game detail, install guide, studio and this page.</p>
+              <p class="text-sm mt-2">Every page uses these pieces: home, library, release detail, install guide, studio, legal pages and this UI kit.</p>
             </div>
             <a class="btn btn-primary" href="index.html">See it on the home page</a>
           </div>
@@ -897,7 +906,7 @@
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-text">Studios</span>
         </a>
-        <p>An indie game studio building small, complete Android games. Free to download, free to keep.</p>
+        <p>An indie studio making free games for Android &amp; PC, plus useful apps people use every day. Free to download, free to keep.</p>
         <div class="socials mt-4">
           <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.45-5.2a2.8 2.8 0 0 0-2-2C18.9 4.4 12 4.4 12 4.4s-6.9 0-8.55.4a2.8 2.8 0 0 0-2 2C1 8.5 1 12 1 12s0 3.5.45 5.2a2.8 2.8 0 0 0 2 2c1.65.4 8.55.4 8.55.4s6.9 0 8.55-.4a2.8 2.8 0 0 0 2-2C23 15.5 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
           <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.3l-7.2 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2l7.7-8.8L1.6 2h6.8l4.7 6.2L18.2 2zm-1.2 18h1.8L7.1 3.9H5.1L17 20z"/></svg></a>
@@ -907,13 +916,13 @@
       </div>
 
       <div class="footer-col">
-        <h6>Games</h6>
+        <h6>Library</h6>
         <ul>
-          <li><a href="games.html">All games</a></li>
+          <li><a href="games.html">All releases</a></li>
+          <li><a href="games.html?type=Game">Games</a></li>
+          <li><a href="games.html?type=App">Apps</a></li>
           <li><a href="games.html?sort=newest">New releases</a></li>
-          <li><a href="games.html?sort=rating">Top rated</a></li>
-          <li><a href="games.html?genre=Puzzle">Puzzle</a></li>
-          <li><a href="games.html?genre=Action">Action</a></li>
+          <li><a href="games.html?genre=Education">Education</a></li>
         </ul>
       </div>
 

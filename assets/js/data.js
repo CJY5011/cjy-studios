@@ -1,17 +1,20 @@
 /* ============================================================================
-   CJY STUDIOS — Game catalogue
+   CJY STUDIOS — Release catalogue (games + apps)
    ----------------------------------------------------------------------------
-   HOW TO ADD A GAME
+   HOW TO ADD A GAME OR APP
    1. Copy any object below and edit the fields.
    2. Put your APK in the /apk folder (e.g. apk/my-game-1.0.0.apk).
    3. Point downloadUrl at it.
    4. Set featured: true to show it on the home page.
+   5. Use type: "Game" or type: "App" — the library can filter by either.
+   6. Add "Education" (or any new genre) to the genre chips in games.html.
    ========================================================================== */
 
 const GAMES = [
   {
     id: "neon-drift",
     title: "Neon Drift",
+    type: "Game",
     tagline: "Hyper-speed arcade racing through a synthwave city.",
     genre: "Racing",
     tags: ["Arcade", "Multiplayer", "Controller"],
@@ -32,6 +35,7 @@ const GAMES = [
       "Drift through a neon-soaked metropolis at 300 km/h. Chain boost combos, unlock 18 cars and race friends in real time.",
     description:
       "Neon Drift is a fast, forgiving arcade racer built for touch. Every corner rewards a perfect drift: hold the slide, charge the boost, and slingshot out of the turn. The full campaign spans 40 tracks across five districts of a rain-slicked synthwave city, and every car can be tuned without a single paywall.",
+    offline: "The full campaign works with no connection. Online is only needed for multiplayer.",
     features: [
       "40 hand-built tracks across 5 districts",
       "18 unlockable cars with deep tuning",
@@ -60,10 +64,96 @@ const GAMES = [
         notes: ["Balance pass on boost economy", "Localisation: Portuguese, Turkish"],
       },
     ],
+    reviews: [
+      {
+        name: "Mira K.",
+        initials: "MK",
+        rating: 5,
+        accent: "",
+        text: "Genuinely the best mobile racer I've played. No ads, no nonsense, and it runs perfectly on my three-year-old phone.",
+        when: "2 days ago",
+      },
+      {
+        name: "Jonas T.",
+        initials: "JT",
+        rating: 4,
+        accent: "#00e0a4",
+        text: "Controls took a race to click, then it was pure flow. Would love more tracks, but for free this is absurd value.",
+        when: "1 week ago",
+      },
+    ],
+  },
+  {
+    id: "math-additional-math-generator",
+    title: "Math & Additional Math Generator",
+    type: "App",
+    tagline: "Endless Math and Additional Math practice, drawn from curricula around the world.",
+    genre: "Education",
+    tags: ["Math", "Additional Math", "Algebra", "Geometry", "Calculus", "Statistics", "Exam prep", "Offline"],
+    version: "1.2.0",
+    size: "28 MB",
+    android: "6.0+",
+    updated: "2026-12-18",
+    rating: 4.9,
+    downloads: "24K",
+    featured: true,
+    isNew: true,
+    c1: "#14b8a6",
+    c2: "#0ea5e9",
+    glyph: "∑",
+    downloadUrl: "apk/math-additional-math-generator-1.2.0.apk",
+    sha: "4e8a1c6f9b2d7e0a3c5f8b1d4e7a0c92",
+    short:
+      "Generate fresh Math and Additional Math questions in seconds. Topics are modelled on curricula from around the world — from algebra and geometry to calculus and statistics.",
+    description:
+      "Math & Additional Math Generator is a study tool for students, teachers and parents. Choose a topic, a difficulty level and how many questions you want, and the app builds a printable practice paper with worked answers. The question bank is modelled on Math and Additional Math curricula from around the world, so you get a wide mix of styles — from routine drills to multi-step problem solving — and you never see the same paper twice.",
+    offline: "The full question bank, worked answers and saved papers work with no connection at all.",
+    features: [
+      "Covers Math and Additional Math: algebra, geometry, trigonometry, calculus, statistics and more",
+      "Questions modelled on curricula from around the world",
+      "Choose topic, difficulty and paper length",
+      "Worked answers for every question, revealed step by step",
+      "Save papers as PDF and practise fully offline",
+    ],
+    changelog: [
+      {
+        version: "1.2.0",
+        date: "2026-12-18",
+        notes: [
+          "New topic: vectors and transformations",
+          "Worked answers can be revealed one step at a time",
+          "Faster paper generation on older phones",
+        ],
+      },
+      {
+        version: "1.1.0",
+        date: "2026-11-02",
+        notes: ["Added Additional Math topics: calculus and statistics", "Save papers as PDF"],
+      },
+    ],
+    reviews: [
+      {
+        name: "Aisha R.",
+        initials: "AR",
+        rating: 5,
+        accent: "#00e0a4",
+        text: "I use it every evening for Additional Math revision. The worked answers explain each step instead of just giving the final number.",
+        when: "3 days ago",
+      },
+      {
+        name: "Daniel O.",
+        initials: "DO",
+        rating: 5,
+        accent: "",
+        text: "As a tutor I generate a fresh paper for every student. The mix of question styles from different curricula is exactly what I needed.",
+        when: "1 week ago",
+      },
+    ],
   },
   {
     id: "pixel-vanguard",
     title: "Pixel Vanguard",
+    type: "Game",
     tagline: "A retro run-and-gun with modern boss fights.",
     genre: "Action",
     tags: ["Retro", "Singleplayer", "Gamepad"],
@@ -84,6 +174,7 @@ const GAMES = [
       "Eight stages of pixel-perfect gunplay, hidden rooms and towering bosses. Built for thumbs, tuned for masochists.",
     description:
       "Pixel Vanguard is a love letter to 16-bit run-and-gun classics with a modern difficulty curve. Three playable operatives, each with a distinct weapon kit, take on the Vanguard Corps across eight hand-animated stages. Every boss has a readable pattern — no cheap hits, no energy timers.",
+    offline: "The entire campaign, New Game+ and boss rush work with no connection.",
     features: [
       "8 stages with branching routes",
       "3 playable operatives with unique kits",
@@ -107,6 +198,7 @@ const GAMES = [
   {
     id: "skyfall-tactics",
     title: "Skyfall Tactics",
+    type: "Game",
     tagline: "Turn-based skirmishes above the clouds.",
     genre: "Strategy",
     tags: ["Turn-based", "Singleplayer", "Offline"],
@@ -116,7 +208,7 @@ const GAMES = [
     updated: "2026-12-05",
     rating: 4.7,
     downloads: "19K",
-    featured: true,
+    featured: false,
     isNew: false,
     c1: "#3fa9ff",
     c2: "#7c5cff",
@@ -127,6 +219,7 @@ const GAMES = [
       "Command a crew of sky-pirates in tight, 15-minute tactical battles. Every unit, every tile, every turn matters.",
     description:
       "Skyfall Tactics distils the tactics genre into battles you can finish on a commute. Deploy a squad of five, read the wind, and use elevation to your advantage. A 20-hour campaign, endless skirmish maps and a full roster of 24 units with cross-class abilities.",
+    offline: "The campaign and endless skirmish battles are fully playable offline.",
     features: [
       "20-hour campaign, 24 recruitable units",
       "Endless skirmish generator",
@@ -145,6 +238,7 @@ const GAMES = [
   {
     id: "hollow-depths",
     title: "Hollow Depths",
+    type: "Game",
     tagline: "Descend. Die. Descend again.",
     genre: "Roguelike",
     tags: ["Dungeon", "Permadeath", "Offline"],
@@ -165,6 +259,7 @@ const GAMES = [
       "A hand-crafted roguelike where every run rewrites the dungeon. 90 relics, 12 bosses, one very persistent lamp.",
     description:
       "Hollow Depths is a compact, deliberate roguelike. Runs last 20–30 minutes, death is permanent, and the dungeon layout is generated from hand-authored rooms so nothing feels random for the sake of it. Learn enemy tells, build broken relic combos, and push one floor deeper.",
+    offline: "Every run, relic and daily seed works offline.",
     features: [
       "90 relics with stacking synergies",
       "12 bosses with telegraphed patterns",
@@ -183,6 +278,7 @@ const GAMES = [
   {
     id: "bubble-bloom",
     title: "Bubble Bloom",
+    type: "Game",
     tagline: "A calm, colourful puzzle garden.",
     genre: "Puzzle",
     tags: ["Casual", "Relaxing", "Offline"],
@@ -203,6 +299,7 @@ const GAMES = [
       "Pop, chain and grow your garden across 400 gentle levels. Zero timers, zero pressure, zero ads.",
     description:
       "Bubble Bloom is designed to be the last thing you do before sleep. No timers, no lives, no ads — just 400 levels of satisfying chain puzzles, a garden that grows as you progress, and an ambient soundtrack by Lumen Fields.",
+    offline: "All 400 levels work offline — no connection, no account.",
     features: [
       "400 levels + weekly puzzle drops",
       "No ads, no lives, no timers",
@@ -221,6 +318,7 @@ const GAMES = [
   {
     id: "iron-circuit",
     title: "Iron Circuit",
+    type: "Game",
     tagline: "Build a mech. Break another.",
     genre: "Fighting",
     tags: ["PvP", "Mechs", "Online"],
@@ -241,6 +339,7 @@ const GAMES = [
       "Assemble a mech from 60 parts, then take it online. Frame-perfect combat with rollback netcode.",
     description:
       "Iron Circuit is a fighting game where the character is the build. Combine chassis, limbs, reactors and weapons into a mech that fits your style, then fight online with rollback netcode. Ranked seasons, local versus over Wi-Fi, and a training mode with frame data.",
+    offline: "Training mode and local versus work offline. Ranked online play needs a connection.",
     features: [
       "60 modular mech parts",
       "Rollback netcode, cross-region matchmaking",
@@ -259,6 +358,7 @@ const GAMES = [
   {
     id: "lumen-run",
     title: "Lumen Run",
+    type: "Game",
     tagline: "One tap. One light. Endless night.",
     genre: "Arcade",
     tags: ["Endless", "One-tap", "Offline"],
@@ -279,6 +379,7 @@ const GAMES = [
       "A one-tap endless runner with a hand-drawn night sky. Simple to start, brutal to master.",
     description:
       "Lumen Run is a one-tap endless runner about a small light crossing an enormous night. Tap to jump, hold to glide, and collect stars to keep the dark away. Procedural but hand-tuned, with 30 unlockable skies.",
+    offline: "Every sky and daily challenge works offline.",
     features: [
       "One-tap controls, 30 unlockable skies",
       "Hand-drawn parallax art",
@@ -297,6 +398,7 @@ const GAMES = [
   {
     id: "cryptic-case",
     title: "Cryptic Case",
+    type: "Game",
     tagline: "Five suspects. One truth. No hand-holding.",
     genre: "Mystery",
     tags: ["Detective", "Story", "Offline"],
@@ -317,12 +419,13 @@ const GAMES = [
       "A text-first detective game where the clues are real and the deductions are yours. Four cases, zero hints.",
     description:
       "Cryptic Case is a deduction game that trusts you. Read statements, cross-reference alibis, and name the culprit — the game never confirms a hunch until you commit. Four self-contained cases, each solvable in one sitting, each with a genuinely fair solution.",
+    offline: "All four cases are fully playable offline, with no timers and no hints.",
     features: [
       "4 cases, fully solvable without hints",
       "Cross-reference notebook",
       "Fully voice-acted (English)",
       "No timers, no fail states",
-      "One purchase, all cases included",
+      "All cases included, no purchases",
     ],
     changelog: [
       {
@@ -334,7 +437,7 @@ const GAMES = [
   },
 ];
 
-/* Genres derived from the catalogue, used to build filter chips automatically */
+/* Categories are derived from the catalogue and listed alphabetically by the library chips */
 const GENRES = [...new Set(GAMES.map((g) => g.genre))].sort();
 
 /* Small helpers shared by every page */

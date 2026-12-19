@@ -241,7 +241,7 @@ public static class CjyLogo
 
             using (Font f2 = new Font("Segoe UI", 26f, FontStyle.Regular, GraphicsUnit.Pixel))
             using (SolidBrush b2 = new SolidBrush(navySoft))
-                g.DrawString("Free indie Android games  \u00B7  Direct APK downloads", f2, b2, new RectangleF(0, 424, W, 44), sf);
+                g.DrawString("Free games for Android & PC  \u00B7  Useful apps too", f2, b2, new RectangleF(0, 424, W, 44), sf);
 
             using (Font f3 = new Font("Segoe UI", 21f, FontStyle.Regular, GraphicsUnit.Pixel))
             using (SolidBrush b3 = new SolidBrush(navyMute))
@@ -249,7 +249,7 @@ public static class CjyLogo
 
             using (Font f4 = new Font("Georgia", 19f, FontStyle.Italic, GraphicsUnit.Pixel))
             using (SolidBrush b4 = new SolidBrush(navyMute))
-                g.DrawString("Small studio. Complete games.", f4, b4, new RectangleF(0, 580, W, 30), sf);
+                g.DrawString("Small studio. Complete games. Useful apps.", f4, b4, new RectangleF(0, 580, W, 30), sf);
 
             bmp.Save(path, ImageFormat.Png);
         }

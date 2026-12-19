@@ -1,6 +1,6 @@
 # CJY STUDIOS — Website
 
-A free, static, dependency-free website for **CJY STUDIOS** where visitors can browse your Android games and download them as APK files. It includes a full UI kit page so you can see every component and layout before deciding what to change.
+A free, static, dependency-free website for **CJY STUDIOS** — an indie studio making free games for Android & PC, plus useful apps. Visitors can browse every release in one library (games and apps, such as the Math & Additional Math Generator) and download Android builds as APK files. It includes a full UI kit page so you can see every component and layout before deciding what to change.
 
 No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
 
@@ -32,10 +32,11 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, featured games, "why us", latest releases, 3-step install explainer, newsletter CTA |
-| `games.html` | **Games library** | All games with live search, genre filter chips, sorting, grid/list view toggle, empty state |
-| `game.html` | **Game detail** | Dynamic per game via `?id=neon-drift`. Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews), sticky download card with specs + SHA-256, related games |
-| `install.html` | **Install APK guide** | 4-step guide, FAQ accordion, requirements table |
+| `index.html` | **Home** | Hero, featured releases, "why us", "More than games" app spotlight, latest releases, 3-step install explainer, newsletter CTA |
+| `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
+| `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
+| `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
+| `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
 | `about.html` | **Studio** | Story, values, timeline, team, contact form, press kit |
 | `styleguide.html` | **UI Kit** ⭐ | Every colour, type style, button, badge, form control, card, navigation pattern, feedback state, data table, layout grid and spacing token — all interactive |
 | `privacy.html`, `terms.html` | Legal | Starter policies you should review before launch |
@@ -43,11 +44,11 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 ```
 CJY STUDIO/
-├─ index.html, games.html, game.html, install.html, about.html, styleguide.html,
-│  privacy.html, terms.html, 404.html
+├─ index.html, games.html, product.html, game.html (redirect), install.html, about.html,
+│  styleguide.html, privacy.html, terms.html, 404.html
 ├─ assets/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
-│  ├─ js/data.js         ← ★ your game catalogue lives here
+│  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
 │  ├─ js/app.js          ← theme toggle, rendering, search/filter, modals, toasts
 │  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
 ├─ favicon.ico
@@ -59,32 +60,35 @@ CJY STUDIO/
 
 ## 3. Make it yours
 
-### Add a game or edit one
-Open **`assets/js/data.js`** and edit the `GAMES` array. Every card, filter, related section and detail page updates automatically.
+### Add a game or app, or edit one
+Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for compatibility; it holds both games and apps). Every card, filter, related section and detail page updates automatically.
 
 ```js
 {
-  id: "my-game",                 // used in game.html?id=my-game (no spaces)
-  title: "My Game",
+  id: "my-app",                  // used in product.html?id=my-app (no spaces)
+  title: "My App",
+  type: "App",                   // "Game" or "App" — apps get an App badge and their own library filter
   tagline: "One-line hook shown on cards.",
-  genre: "Action",               // also add it to the genre chips in games.html if it's new
-  tags: ["Offline", "Singleplayer"],
+  genre: "Education",            // category; also add it to the category chips in games.html if it's new
+  tags: ["Offline", "Math"],
   version: "1.0.0",
-  size: "45 MB",
-  android: "7.0+",
+  size: "28 MB",
+  android: "6.0+",
   updated: "2026-12-19",         // YYYY-MM-DD
   rating: 4.8,
   downloads: "0",
   featured: true,                // shows on the home page
   isNew: true,                   // shows the green "New" badge
-  c1: "#7c5cff", c2: "#00e0a4",  // cover gradient colours
-  glyph: "◆",                    // big symbol on the cover (or swap for an <img> yourself)
-  downloadUrl: "apk/my-game-1.0.0.apk",
+  c1: "#14b8a6", c2: "#0ea5e9",  // cover gradient colours
+  glyph: "∑",                    // big symbol on the cover (or swap for an <img> yourself)
+  downloadUrl: "apk/my-app-1.0.0.apk",
   sha: "paste the real SHA-256 here",
-  short: "Shown in the hero of the game page.",
+  short: "Short summary used by the release page.",
   description: "Longer paragraph in the Overview tab.",
+  offline: "One sentence about offline support, shown in the Overview tab.",
   features: ["Feature one", "Feature two"],
   changelog: [ { version: "1.0.0", date: "2026-12-19", notes: ["First release"] } ],
+  reviews: [ { name: "A. User", initials: "AU", rating: 5, accent: "", text: "…", when: "1 week ago" } ],
 }
 ```
 
@@ -101,8 +105,9 @@ Everything is plain HTML. Placeholders to replace before launch:
 - Email `hello@cjystudios.example` (about, privacy, terms)
 - Social links `href="#"` in `index.html` footer
 - Press kit button on `about.html`
-- Stats on the home hero and about page (8 titles, 290K+ downloads, etc.)
-- "6 page templates" badge on the styleguide if you add/remove pages
+- Stats on the home hero and about page (9 releases, 290K+ downloads, etc.)
+- "9 releases · games & apps" badge on the styleguide if you add/remove releases
+- The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app
 
 ### Change colours / fonts
 All design tokens are at the top of **`assets/css/style.css`** under `:root` (dark theme) and `[data-theme="light"]`. Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on dark, `#112038` on light).
@@ -185,13 +190,13 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 ### Sample content written for the layout (replace with your real details)
 These were invented so the pages look complete. They are **not** claims about your studio yet:
 
-- **Game catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …), their ratings, sizes, download counts, reviews and changelogs. Keep the ones that are yours, edit or delete the rest.
-- **Stats** — "8 titles", "290K+ downloads", "2019 founded" on the home and studio pages.
+- **Release catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …) plus the Math & Additional Math Generator app, with placeholder versions, ratings, sizes, download counts, reviews and changelogs. Keep the ones that are yours, edit or delete the rest.
+- **Stats** — "9 releases", "290K+ downloads", "2019 founded" on the home and studio pages.
 - **Timeline & team** on `about.html` — the 2019–2026 milestones and the four team cards.
-- **Hero quotes / reviews** on the game page and styleguide.
+- **Reviews** — shown on each release page come from the `reviews` array in `data.js`.
 - **Contact email** — `hello@cjystudios.example` everywhere.
 
-The copy itself already describes CJY STUDIOS as an **indie game studio making free Android games** — edit any sentence in the HTML if you want different wording.
+The copy describes CJY STUDIOS as an **indie studio making free games for Android & PC, plus useful apps** — edit any sentence in the HTML if you want different wording.
 
 ---
 
@@ -210,8 +215,8 @@ Open **`styleguide.html`** to see every piece live.
 
 ## 7. Suggested next steps
 
-1. Open the site locally and click through all 6 templates, especially the **UI Kit**.
-2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, a game-request form, more game fields like "multiplayer" or "age rating").
-3. Add your real APKs + game info to `data.js`.
+1. Open the site locally and click through every page, especially the **UI Kit**.
+2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, an app-request form, PC download links alongside APKs).
+3. Add your real APKs + game and app info to `data.js`.
 4. Deploy to GitHub Pages or Netlify Drop.
 5. Replace the placeholder contacts, socials and forms.

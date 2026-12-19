@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = process.cwd();
-const pages = ["index.html", "games.html", "game.html", "install.html", "about.html", "styleguide.html", "privacy.html", "terms.html", "404.html"];
+const pages = ["index.html", "games.html", "product.html", "install.html", "about.html", "styleguide.html", "privacy.html", "terms.html", "404.html"];
 
 // 1. Canonical footer from index.html
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
