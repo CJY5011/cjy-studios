@@ -6,40 +6,16 @@ No frameworks, no build step, no server, no tracking. Just HTML, CSS and a littl
 
 ## Live site
 
-**https://cjystudios.pages.dev/** — free hosting on Cloudflare Pages with automatic GitHub deployments, HTTPS included.
+**https://cjy-studios.pages.dev/** — free hosting on Cloudflare Pages, connected to the GitHub repo and deployed automatically on every push to `main`.
 
 - Source repository: **https://github.com/CJY5011/cjy-studios**
-- Every push to `main` triggers a Cloudflare Pages production deployment from the repo root (no build command; output directory `/`).
+- Cloudflare Pages project: `cjy-studios` (connected to GitHub, production branch `main`, no build command, build output directory `/`).
+- Each push to `main` triggers a production deployment; pull requests and branches get preview URLs.
 - Cloudflare Pages strips `.html` from URLs (`/games.html` → 308 → `/games`), so the canonical address is the clean form. `game.html` is served at `/game` and its JavaScript redirect to `product.html` still runs. `404.html` is picked up automatically.
 - APK downloads can be hosted on GitHub Releases: set `downloadUrl` in `data.js` to the direct release asset URL and the site downloads it in place. **Grandma's Flowers V0.3** uses `https://github.com/CJY5011/Grandmas-Flowers-V0.1/releases/download/v0.3/GrandmasFlowers.apk`.
+- To attach a custom domain later: Cloudflare dashboard → Workers & Pages → `cjy-studios` → Custom domains → Set up a domain.
+- After connecting Git integration, this project cannot be switched to Direct Upload; deploy changes by pushing to `main`.
 - The earlier Netlify copy and its Netlify account were deleted on 2026-12-19.
-
-### Manual fallback deploy to Cloudflare Pages (Wrangler)
-
-Automatic deployments are connected to GitHub. If you ever need to upload a build directly instead, run this from the project folder in PowerShell (`npx.cmd` avoids the PowerShell script-execution policy blocking `npx`):
-
-### Re-deploy to Cloudflare Pages (Wrangler)
-
-Run from the project folder in PowerShell. `npx.cmd` avoids the PowerShell script-execution policy blocking `npx`:
-
-```powershell
-# 1. Build a clean upload folder (site files only — no .git, tools or README)
-$stage = Join-Path $env:TEMP "cjy-pages-upload"
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-New-Item -ItemType Directory -Force -Path $stage, "$stage\assets", "$stage\apk" | Out-Null
-Copy-Item *.html, favicon.ico, .nojekyll, _redirects -Destination $stage
-Copy-Item assets\* -Destination "$stage\assets" -Recurse
-Copy-Item apk\README.txt -Destination "$stage\apk"
-
-# 2. Deploy to the existing Cloudflare Pages project "cjystudios"
-$env:WRANGLER_HIDE_BANNER = "true"
-npx.cmd --yes wrangler pages deploy $stage --project-name cjystudios --branch main
-```
-
-- First-time setup on a new machine: `npx.cmd --yes wrangler login`, then `npx.cmd --yes wrangler pages project create cjystudios --production-branch main` (or create the project once in the Cloudflare dashboard). Credentials live in `%APPDATA%\xdg.config\.wrangler\config\default.toml`; `.wrangler/` in this folder is only a local cache (ignored by Git).
-- Wrangler uploads the project's `main` branch to production, so the deploy lands on **https://cjystudios.pages.dev/**; each deploy also gets an immutable preview URL like `https://<hash>.cjystudios.pages.dev`.
-- Cloudflare Pages strips `.html` from URLs (`/games.html` → 308 → `/games`), so the canonical address is the clean form. `game.html` is served at `/game` and its JavaScript redirect to `product.html` still runs. `404.html` is picked up automatically.
-- To attach a custom domain later: Cloudflare dashboard → Workers & Pages → `cjystudios` → Custom domains → Set up a domain.
 
 ---
 
@@ -192,7 +168,7 @@ node tools/sync.js
 
 Any static host works. Pick one:
 
-### GitHub Pages (recommended, free, HTTPS, custom domain)
+### GitHub Pages (optional)
 1. Create a GitHub account and a new **public** repository, e.g. `cjy-studios`.
 2. Upload everything in this folder (or `git init && git add . && git commit -m "site" && git push`).
 3. Repo → **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`, Save.
@@ -206,7 +182,7 @@ Any static host works. Pick one:
 3. Free account lets you rename the site, add a custom domain and update by re-dragging.
 
 ### Cloudflare Pages / Vercel
-- **Cloudflare Pages**: already live at `https://cjystudios.pages.dev/` — see the Wrangler re-deploy commands at the top. In the dashboard: Workers & Pages → Create → Pages → *Direct Upload* (or connect Git). Build command: none. Output directory: `/`.
+- **Cloudflare Pages**: already live at `https://cjy-studios.pages.dev/` and connected to GitHub. Every push to `main` deploys automatically. Build command: none. Output directory: `/`.
 - **Vercel**: New Project → import the repo → Framework preset: *Other* → no build command → output `.`.
 
 ### Custom domain
