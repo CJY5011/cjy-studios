@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the Studio — CJY STUDIOS</title>
+  <meta name="description" content="CJY STUDIOS is an indie game studio making free Android games. Learn how we build our games and how to get in touch.">
+  <meta name="theme-color" content="#08080c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('cjy-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+</head>
+<body>
+
+<div class="page-glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="CJY STUDIOS home">
+      <span class="brand-mark">CJY</span>
+      <span class="brand-text">CJY<span>Studios</span></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="games.html">Games</a>
+      <a class="nav-link" href="install.html">Install APK</a>
+      <a class="nav-link is-active" href="about.html">Studio</a>
+      <a class="nav-link" href="styleguide.html">UI Kit</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search games" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><span data-theme-icon></span></button>
+      <a class="btn btn-primary btn-sm" href="games.html">Browse games</a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="search-panel" id="searchPanel" hidden>
+    <div class="container">
+      <form role="search">
+        <div class="input-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
+          <input class="input" type="search" name="q" placeholder="Search games, genres or tags…" aria-label="Search games">
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <span class="current">Studio</span>
+      </nav>
+
+      <div class="hero-grid mt-6" style="align-items:start">
+        <div>
+          <span class="eyebrow">About the studio</span>
+          <h1 class="display mt-3" style="font-size:clamp(2.2rem,5vw,3.6rem)">Indie studio.<br><span class="gradient-text">Complete games.</span></h1>
+          <p class="lead mt-4">
+            CJY STUDIOS is an indie game studio making focused Android games. We don't ship endless
+            content roadmaps — we ship finished indie games you can download once and enjoy forever.
+          </p>
+        </div>
+
+        <div class="grid grid-2" style="gap:12px">
+          <div class="stat-card">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Games shipped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">290K</div>
+            <div class="stat-label">Downloads</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2019</div>
+            <div class="stat-label">Founded</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Ads served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">How we work</span>
+          <h2 class="mt-2">Four rules we don't break</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-hover">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>
+          </div>
+          <h4>No monetisation</h4>
+          <p class="text-sm mt-2">No ads, no purchases, no data selling. If a game can't stand on its own, we don't ship it.</p>
+        </article>
+
+        <article class="card card-hover">
+          <div class="card-icon is-mint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+          </div>
+          <h4>Built for thumbs</h4>
+          <p class="text-sm mt-2">Every control is designed for a phone held in two hands — not a console port squeezed onto glass.</p>
+        </article>
+
+        <article class="card card-hover">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h4>Open about builds</h4>
+          <p class="text-sm mt-2">Published hashes, public changelogs, no silent updates. You always know what you installed.</p>
+        </article>
+
+        <article class="card card-hover">
+          <div class="card-icon is-mint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <h4>Human-sized</h4>
+          <p class="text-sm mt-2">A small indie team, no crunch, no venture money. We make the games we want to play.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">History</span>
+          <h2 class="mt-2">How we got here</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap:32px">
+        <div class="stack stack-6">
+          <div class="feature-item">
+            <span class="feature-num">19</span>
+            <div>
+              <h4>2019 — A game jam</h4>
+              <p class="text-sm mt-1">Three friends build a tiny puzzle game in a weekend. It gets 4,000 downloads and we realise we're onto something.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">21</span>
+            <div>
+              <h4>2021 — First real release</h4>
+              <p class="text-sm mt-1">Bubble Bloom launches. We quit our day jobs four months later, which was either brave or reckless.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">23</span>
+            <div>
+              <h4>2023 — Going independent</h4>
+              <p class="text-sm mt-1">We leave the Play Store behind and start distributing APKs directly. Downloads double in a year.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">26</span>
+            <div>
+              <h4>2026 — Eight games and counting</h4>
+              <p class="text-sm mt-1">Still indie, still independent: eight shipped titles and a policy of never putting an ad in a game.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="cover" style="aspect-ratio:4/3;--c1:#7c5cff;--c2:#00e0a4">
+            <span class="cover-glyph" style="font-size:96px">CJY</span>
+          </div>
+          <div style="padding:22px">
+            <h4>The studio, in one sentence</h4>
+            <p class="text-sm mt-2">We make the kind of game you finish in a week and remember for a year.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">The team</span>
+          <h2 class="mt-2">Small team, no layers</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-hover center">
+          <div class="brand-mark" style="width:64px;height:64px;border-radius:50%;margin:0 auto 16px;font-size:1rem">CJ</div>
+          <h4>CJ Y.</h4>
+          <p class="text-xs muted mt-1">Founder · Game design</p>
+          <p class="text-sm mt-3">Designs the systems and breaks the builds.</p>
+        </article>
+        <article class="card card-hover center">
+          <div class="brand-mark" style="width:64px;height:64px;border-radius:50%;margin:0 auto 16px;font-size:1rem;background:linear-gradient(145deg,#00e0a4,#0f8f75)">AR</div>
+          <h4>Ana R.</h4>
+          <p class="text-xs muted mt-1">Engineering</p>
+          <p class="text-sm mt-3">Keeps 60 FPS on phones older than the studio.</p>
+        </article>
+        <article class="card card-hover center">
+          <div class="brand-mark" style="width:64px;height:64px;border-radius:50%;margin:0 auto 16px;font-size:1rem;background:linear-gradient(145deg,#ff8fd0,#c2418a)">LS</div>
+          <h4>Lee S.</h4>
+          <p class="text-xs muted mt-1">Art &amp; animation</p>
+          <p class="text-sm mt-3">Draws everything, usually at 3am.</p>
+        </article>
+        <article class="card card-hover center">
+          <div class="brand-mark" style="width:64px;height:64px;border-radius:50%;margin:0 auto 16px;font-size:1rem;background:linear-gradient(145deg,#ffb020,#c07a00)">MP</div>
+          <h4>Marco P.</h4>
+          <p class="text-xs muted mt-1">Audio</p>
+          <p class="text-sm mt-3">Makes the sounds you'll hum tomorrow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="grid grid-2" style="gap:48px;align-items:start">
+        <div>
+          <span class="eyebrow">Say hello</span>
+          <h2 class="mt-3">Get in touch</h2>
+          <p class="lead mt-3" style="font-size:1rem">
+            Bug reports, review keys, collaboration ideas or just a note about a game you liked — we read everything.
+          </p>
+
+          <div class="stack stack-4 mt-6">
+            <div class="row" style="gap:14px;flex-wrap:nowrap">
+              <div class="card-icon" style="margin:0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
+              </div>
+              <div>
+                <p class="text-xs muted">Email</p>
+                <p class="text-sm" style="color:var(--text)">hello@cjystudios.example</p>
+              </div>
+            </div>
+            <div class="row" style="gap:14px;flex-wrap:nowrap">
+              <div class="card-icon is-mint" style="margin:0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <p class="text-xs muted">Response time</p>
+                <p class="text-sm" style="color:var(--text)">Usually within two working days</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="card" data-toast-form="Message sent — we'll get back to you soon.">
+          <div class="stack stack-4">
+            <div class="grid grid-2" style="gap:14px">
+              <div class="field">
+                <label class="label" for="cname">Name</label>
+                <input class="input" id="cname" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label class="label" for="cemail">Email</label>
+                <input class="input" id="cemail" type="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="ctopic">Topic</label>
+              <select class="select" id="ctopic">
+                <option>General question</option>
+                <option>Bug report</option>
+                <option>Press / review key</option>
+                <option>Collaboration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="cmsg">Message</label>
+              <textarea class="textarea" id="cmsg" placeholder="What's on your mind?" required></textarea>
+              <span class="hint">Please don't include passwords or personal documents.</span>
+            </div>
+            <label class="check">
+              <input type="checkbox" required>
+              <span>I agree to the <a class="link" href="privacy.html">privacy policy</a>.</span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press -->
+  <section class="section-sm" id="press">
+    <div class="container">
+      <div class="cta-panel">
+        <div class="row-between">
+          <div style="flex:1 1 320px">
+            <span class="eyebrow">Press kit</span>
+            <h2 class="mt-3">Writing about us?</h2>
+            <p class="lead mt-3" style="font-size:1rem">Logos, screenshots, fact sheet and studio boilerplate — all in one folder.</p>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" href="#" onclick="return false;">Download press kit</a>
+            <a class="btn btn-outline" href="about.html#contact">Request an interview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="CJY STUDIOS home">
+          <span class="brand-mark">CJY</span>
+          <span class="brand-text">CJY<span>Studios</span></span>
+        </a>
+        <p>An indie game studio building small, complete Android games. Free to download, free to keep.</p>
+        <div class="socials mt-4">
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.45-5.2a2.8 2.8 0 0 0-2-2C18.9 4.4 12 4.4 12 4.4s-6.9 0-8.55.4a2.8 2.8 0 0 0-2 2C1 8.5 1 12 1 12s0 3.5.45 5.2a2.8 2.8 0 0 0 2 2c1.65.4 8.55.4 8.55.4s6.9 0 8.55-.4a2.8 2.8 0 0 0 2-2C23 15.5 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.3l-7.2 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2l7.7-8.8L1.6 2h6.8l4.7 6.2L18.2 2zm-1.2 18h1.8L7.1 3.9H5.1L17 20z"/></svg></a>
+          <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18.4 18.4 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.7 9.2-.1 13.9.3 18.5A19.9 19.9 0 0 0 6.3 21l1.2-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.9 12.9 0 0 1-2 1l1.2 2a19.9 19.9 0 0 0 6-2.5c.5-5.3-.8-9.9-3.4-14.1zM8.3 15.6c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h6>Games</h6>
+        <ul>
+          <li><a href="games.html">All games</a></li>
+          <li><a href="games.html?sort=newest">New releases</a></li>
+          <li><a href="games.html?sort=rating">Top rated</a></li>
+          <li><a href="games.html?genre=Puzzle">Puzzle</a></li>
+          <li><a href="games.html?genre=Action">Action</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Studio</h6>
+        <ul>
+          <li><a href="about.html">About CJY</a></li>
+          <li><a href="styleguide.html">UI kit</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+          <li><a href="about.html#press">Press kit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Support</h6>
+        <ul>
+          <li><a href="install.html">Install guide</a></li>
+          <li><a href="install.html#faq">FAQ</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CJY STUDIOS. All rights reserved.</span>
+      <span class="text-xs">Made with care · Not affiliated with Google Play</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

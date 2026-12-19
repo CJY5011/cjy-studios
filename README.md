@@ -1,0 +1,182 @@
+# CJY STUDIOS — Website
+
+A free, static, dependency-free website for **CJY STUDIOS** where visitors can browse your Android games and download them as APK files. It includes a full UI kit page so you can see every component and layout before deciding what to change.
+
+No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
+
+---
+
+## 1. Preview it right now
+
+**Option A — double-click `index.html`.**
+It opens in your browser and everything works except real APK downloads (which need a web server or a real host — see section 4).
+
+**Option B — run the tiny local server (recommended):**
+
+```bash
+node tools/serve.js
+# → http://localhost:4321
+```
+
+Requires Node.js (you already have v24). `tools/serve.js` is only for local preview — it is not needed in production.
+
+---
+
+## 2. What's in the site
+
+| File | Page | What it's for |
+|---|---|---|
+| `index.html` | **Home** | Hero, featured games, "why us", latest releases, 3-step install explainer, newsletter CTA |
+| `games.html` | **Games library** | All games with live search, genre filter chips, sorting, grid/list view toggle, empty state |
+| `game.html` | **Game detail** | Dynamic per game via `?id=neon-drift`. Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews), sticky download card with specs + SHA-256, related games |
+| `install.html` | **Install APK guide** | 4-step guide, FAQ accordion, requirements table |
+| `about.html` | **Studio** | Story, values, timeline, team, contact form, press kit |
+| `styleguide.html` | **UI Kit** ⭐ | Every colour, type style, button, badge, form control, card, navigation pattern, feedback state, data table, layout grid and spacing token — all interactive |
+| `privacy.html`, `terms.html` | Legal | Starter policies you should review before launch |
+| `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
+
+```
+CJY STUDIO/
+├─ index.html, games.html, game.html, install.html, about.html, styleguide.html,
+│  privacy.html, terms.html, 404.html
+├─ assets/
+│  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
+│  ├─ js/data.js         ← ★ your game catalogue lives here
+│  ├─ js/app.js          ← theme toggle, rendering, search/filter, modals, toasts
+│  └─ img/favicon.svg
+├─ apk/                  ← put your real .apk files here
+└─ tools/                ← local preview server + footer sync / HTML checker (dev only)
+```
+
+---
+
+## 3. Make it yours
+
+### Add a game or edit one
+Open **`assets/js/data.js`** and edit the `GAMES` array. Every card, filter, related section and detail page updates automatically.
+
+```js
+{
+  id: "my-game",                 // used in game.html?id=my-game (no spaces)
+  title: "My Game",
+  tagline: "One-line hook shown on cards.",
+  genre: "Action",               // also add it to the genre chips in games.html if it's new
+  tags: ["Offline", "Singleplayer"],
+  version: "1.0.0",
+  size: "45 MB",
+  android: "7.0+",
+  updated: "2026-12-19",         // YYYY-MM-DD
+  rating: 4.8,
+  downloads: "0",
+  featured: true,                // shows on the home page
+  isNew: true,                   // shows the green "New" badge
+  c1: "#7c5cff", c2: "#00e0a4",  // cover gradient colours
+  glyph: "◆",                    // big symbol on the cover (or swap for an <img> yourself)
+  downloadUrl: "apk/my-game-1.0.0.apk",
+  sha: "paste the real SHA-256 here",
+  short: "Shown in the hero of the game page.",
+  description: "Longer paragraph in the Overview tab.",
+  features: ["Feature one", "Feature two"],
+  changelog: [ { version: "1.0.0", date: "2026-12-19", notes: ["First release"] } ],
+}
+```
+
+### Attach real APK files
+1. Drop your signed `.apk` into the **`apk/`** folder.
+2. Make sure `downloadUrl` in `data.js` matches the file name exactly (case-sensitive on most hosts).
+3. Update `sha` with the real SHA-256 hash:
+   - Windows: `certutil -hashfile apk\my-game-1.0.0.apk SHA256`
+   - macOS/Linux: `sha256sum apk/my-game-1.0.0.apk`
+4. The download modal already shows a "Demo build" notice — once a real file is reachable, the button starts the download automatically. You can delete the demo notice in `app.js` → `downloadModal()` when you go live.
+
+### Change text, links, socials
+Everything is plain HTML. Placeholders to replace before launch:
+- Email `hello@cjystudios.example` (about, privacy, terms)
+- Social links `href="#"` in `index.html` footer
+- Press kit button on `about.html`
+- Stats on the home hero and about page (8 titles, 290K+ downloads, etc.)
+- "6 page templates" badge on the styleguide if you add/remove pages
+
+### Change colours / fonts
+All design tokens are at the top of **`assets/css/style.css`** under `:root` (dark theme) and `[data-theme="light"]`. Change `--accent` and `--mint` and the whole site follows.
+
+### Footer / consistency check
+If you edit the footer in `index.html`, run this to copy it to every other page and verify the HTML is still balanced:
+
+```bash
+node tools/sync.js
+```
+
+---
+
+## 4. Put it online for free
+
+Any static host works. Pick one:
+
+### GitHub Pages (recommended, free, HTTPS, custom domain)
+1. Create a GitHub account and a new **public** repository, e.g. `cjy-studios`.
+2. Upload everything in this folder (or `git init && git add . && git commit -m "site" && git push`).
+3. Repo → **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`, Save.
+4. In ~1 minute your site is at `https://<username>.github.io/cjy-studios/`.
+
+> Note: GitHub blocks files over 100 MB per file and large repositories should stay under ~1 GB. APKs are usually fine, but if yours are big, host the APK files elsewhere (e.g. Cloudflare R2 / GitHub Releases) and paste those URLs into `downloadUrl`.
+
+### Netlify Drop (fastest — drag & drop, no account needed to start)
+1. Go to `app.netlify.com/drop`.
+2. Drag this whole folder onto the page. Done — you get a live HTTPS URL instantly.
+3. Free account lets you rename the site, add a custom domain and update by re-dragging.
+
+### Cloudflare Pages / Vercel
+- **Cloudflare Pages**: Workers & Pages → Create → Pages → *Direct Upload* (or connect Git). Build command: none. Output directory: `/`.
+- **Vercel**: New Project → import the repo → Framework preset: *Other* → no build command → output `.`.
+
+### Custom domain
+Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's domain settings and point the DNS records they show you. HTTPS is issued automatically on all three hosts above.
+
+---
+
+## 5. What is still a demo (needs wiring before launch)
+
+| Feature | Current state | To make it real |
+|---|---|---|
+| APK download button | Shows progress, then a "Demo build" toast because `/apk/*.apk` doesn't exist yet | Add real APKs to `/apk/`, update `data.js` |
+| Newsletter form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or Netlify Forms — replace the `data-toast-form` handler |
+| Contact form | Same | Same, or a `mailto:` link |
+| Press kit button | Placeholder link | Link to a PDF/ZIP |
+| Legal pages | Generic starter text | Review/adapt for your studio |
+| Social links | `#` | Paste your real URLs |
+| Screenshots | Generated gradients with labels | Replace the `.shot` placeholders with real `<img>` tags in `data.js`/`app.js` |
+
+### Sample content written for the layout (replace with your real details)
+These were invented so the pages look complete. They are **not** claims about your studio yet:
+
+- **Game catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …), their ratings, sizes, download counts, reviews and changelogs. Keep the ones that are yours, edit or delete the rest.
+- **Stats** — "8 titles", "290K+ downloads", "2019 founded" on the home and studio pages.
+- **Timeline & team** on `about.html` — the 2019–2026 milestones and the four team cards.
+- **Hero quotes / reviews** on the game page and styleguide.
+- **Contact email** — `hello@cjystudios.example` everywhere.
+
+The copy itself already describes CJY STUDIOS as an **indie game studio making free Android games** — edit any sentence in the HTML if you want different wording.
+
+---
+
+## 6. Design system at a glance
+
+- **Dark-first** (default) with a persisted light theme (toggle in the header, saved in `localStorage`).
+- **Accent** `#7C5CFF` violet · **Mint** `#00E0A4` · **Amber** `#FFB020` · **Danger** `#FF4D5E`.
+- **Fonts**: Space Grotesk (display), Inter (body), JetBrains Mono (code) via Google Fonts, with system fallbacks if offline.
+- **Breakpoints**: 1080px (sidebar stacks), 900px (hero stacks), 720px (single column), 420px (compact).
+- **Accessibility**: skip-free focus rings, ARIA labels on icon buttons, focus-trapped modals, keyboard-dismissable (Esc), respects `prefers-reduced-motion`.
+- **Performance**: zero dependencies, inline SVG icons, CSS-drawn cover art, no images to optimise.
+
+Open **`styleguide.html`** to see every piece live.
+
+---
+
+## 7. Suggested next steps
+
+1. Open the site locally and click through all 6 templates, especially the **UI Kit**.
+2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, a game-request form, more game fields like "multiplayer" or "age rating").
+3. Add your real APKs + game info to `data.js`.
+4. Deploy to GitHub Pages or Netlify Drop.
+5. Replace the placeholder contacts, socials and forms.
