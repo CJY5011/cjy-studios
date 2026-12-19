@@ -4,6 +4,12 @@ A free, static, dependency-free website for **CJY STUDIOS** where visitors can b
 
 No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
 
+## Live site
+
+**https://cjystudios.netlify.app/** — free hosting on Netlify, HTTPS included.
+
+> The Netlify copy is a manual upload (it is not linked to a Git repo yet). After editing files locally, re-deploy by dropping the folder/zip onto Netlify. For a clean zip on Windows use `tar.exe -a -c -f site.zip *` from inside the folder — PowerShell's `Compress-Archive` writes backslash paths that Netlify rejects.
+
 ---
 
 ## 1. Preview it right now
