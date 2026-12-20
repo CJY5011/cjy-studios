@@ -44,7 +44,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
-| `about.html` | **About** | Story, values, timeline, maker (CJY), contact form, press kit |
+| `about.html` | **About** | Story, values, timeline, maker (CJY), social contact panel, press kit |
 | `privacy.html`, `terms.html` | Legal | Policies including browser game/application terms (`terms.html#browser-play`) — review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
@@ -126,7 +126,7 @@ The site downloads that URL in place (via a hidden link, no redirect to GitHub),
 ### Change text, links, socials
 Everything is plain HTML. Placeholders to replace before launch:
 - Donation details on the home page - the Touch 'n Go account number `121563237174` is shown in `index.html` under `#support`, with a copy button. If the number changes, update both the visible number and its `#tngNumber` element.
-- Email `hello@cjystudios.example` (about, privacy, terms)
+- No direct address is published on the site; people can get in touch through the Instagram and X links.
 - Social links in the footer now point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`
 - Press kit button on `about.html`
 - Stats on the about page (10 releases, 290K+ downloads, etc.)
@@ -204,7 +204,6 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 |---|---|---|
 | APK download button | Grandma's Flowers downloads from its GitHub Release; the other catalogue entries still show a "Demo build" toast because their `/apk/*.apk` files don't exist yet | Upload real APKs or create GitHub Releases and update `data.js` |
 | Donation section | Displays the Touch 'n Go account number `121563237174` with a copy button | Update the number in `index.html` under `#support` if it changes |
-| Contact form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or a `mailto:` link |
 | Press kit button | Placeholder link | Link to a PDF/ZIP |
 | Legal pages | Generic starter text | Review/adapt for your one-person studio |
 | Social links | Linked to Instagram and X | Update the URLs in `index.html` footer and sync |
@@ -217,7 +216,6 @@ These were invented so the pages look complete. They are **not** claims about CJ
 - **Stats** — "10 releases", "290K+ downloads", "2019 building since" on the about page.
 - **Timeline & maker** on `about.html` — the 2019–2026 milestones and the single CJY maker card.
 - **Reviews** — shown on each release page come from the `reviews` array in `data.js`.
-- **Contact email** — `hello@cjystudios.example` everywhere.
 
 The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making free games for Android & PC, plus practical applications** — edit any sentence in the HTML if you want different wording.
 
@@ -242,4 +240,4 @@ The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making fre
 2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, an app-request form, PC download links alongside APKs).
 3. Add your real APKs + game and app info to `data.js`.
 4. Deploy to GitHub Pages or Netlify Drop.
-5. Replace the placeholder contacts, socials and forms.
+5. Replace the placeholder links, socials and forms.
