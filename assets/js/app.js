@@ -402,6 +402,12 @@
       const emptyText = $("#libEmptyText");
       if (emptyTitle) emptyTitle.textContent = "No " + lower + " yet";
       if (emptyText) emptyText.textContent = "New " + lower + " will appear here as they're ready.";
+      $$("[data-lib-type]").forEach((btn) => {
+        const active = btn.dataset.libType === typeFilter;
+        btn.classList.toggle("is-current", active);
+        if (active) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
     }
 
     const recentOrder = new Map(recentPlays().map((item, index) => [item.id, index]));
