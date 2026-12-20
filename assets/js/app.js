@@ -620,12 +620,15 @@
         .join("");
     });
 
+    const shots = Array.isArray(g.screenshots) ? g.screenshots : [];
+    $$("[data-g='screensSection']").forEach((el) => (el.hidden = shots.length === 0));
     $$("[data-g='screens']").forEach((box) => {
-      box.innerHTML = [1, 2, 3]
-        .map(
-          (n) =>
-            '<button class="shot" type="button" data-shot="' + n + '" aria-label="Open screenshot ' + n + '" style="--c1:' + g.c1 + ";--c2:" + g.c2 + '"><span>Screenshot ' + n + "</span></button>"
-        )
+      box.innerHTML = shots
+        .map((shot, i) => {
+          const src = typeof shot === "string" ? shot : shot.src;
+          const label = (shot && typeof shot === "object" && shot.label) || "Screenshot " + (i + 1);
+          return '<button class="shot" type="button" data-shot="' + (i + 1) + '" aria-label="Open ' + label + '" style="background:#0c0c14;padding:0;border:1px solid var(--border)"><img src="' + src + '" alt="' + label + '" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button>';
+        })
         .join("");
     });
 
@@ -652,6 +655,10 @@
       const sameType = others.filter((x) => x.type === g.type && x.genre !== g.genre);
       const rest = others.filter((x) => x.genre !== g.genre && x.type !== g.type);
       const picks = [...sameGenre, ...sameType, ...rest].slice(0, 3);
+      if (!picks.length) {
+        const sec = related.closest("section");
+        if (sec) sec.hidden = true;
+      }
       related.innerHTML = picks.map((x) => cardHTML(x)).join("");
       bindFavourites(related);
       observeReveals(related);
@@ -662,10 +669,14 @@
       on(box, "click", (e) => {
         const shot = e.target.closest("[data-shot]");
         if (!shot) return;
+        const item = shots[Math.max(0, Number(shot.dataset.shot) - 1)];
+        const src = item ? (typeof item === "string" ? item : item.src) : "";
+        const label = (item && typeof item === "object" && item.label) || "Screenshot " + shot.dataset.shot;
+        if (!src) return;
         openModal(
-          '<div class="modal-head"><div><h3 style="font-size:1rem">' + g.title + " — Screenshot " + shot.dataset.shot + "</h3></div>" +
+          '<div class="modal-head"><div><h3 style="font-size:1rem">' + g.title + " — " + label + "</h3></div>" +
             '<button class="icon-btn" data-close aria-label="Close">' + icon.close + "</button></div>" +
-            '<div class="modal-body"><div class="shot" style="aspect-ratio:9/16;--c1:' + g.c1 + ";--c2:" + g.c2 + ';cursor:default"><span>Screenshot ' + shot.dataset.shot + "</span></div></div>",
+            '<div class="modal-body"><img class="modal-img" src="' + src + '" alt="' + label + '"></div>',
           { size: "modal-lg", label: "Screenshot" }
         );
       })

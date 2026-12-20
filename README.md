@@ -1,6 +1,6 @@
 # CJY STUDIOS — Website
 
-A free, static, dependency-free website for **CJY STUDIOS** — the one-person indie studio of CJY, making free games for Android & PC, plus practical applications. Visitors can browse every release in one library (games and applications, such as the Math & Additional Math Generator) and download Android builds as APK files.
+A free, static, dependency-free website for **CJY STUDIOS** — the one-person indie studio of CJY, making free games for Android & PC, plus practical applications. Visitors can browse every release in one library (currently Grandma's Flowers V0.3) and download Android builds as APK files or play/use browser versions where available.
 
 No frameworks, no build step, no server, no tracking. Just HTML, CSS and a little vanilla JavaScript — so it can be hosted for **free** anywhere.
 
@@ -39,9 +39,9 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
+| `index.html` | **Home** | Hero, highlights, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
-| `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
+| `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner, optional screenshots + lightbox (shown when a release has `screenshots`), tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
 | `about.html` | **About** | Story, values, timeline, maker (CJY), social contact panel, press kit |
@@ -89,7 +89,7 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   size: "28 MB",
   android: "6.0+",
   updated: "2026-12-19",         // YYYY-MM-DD
-  rating: 4.8,
+  rating: 0,
   downloads: "0",
   featured: true,                // shows on the home page
   isNew: true,                   // shows the green "New" badge
@@ -102,7 +102,7 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   offline: "One sentence about offline support, shown in the Overview tab.",
   features: ["Feature one", "Feature two"],
   changelog: [ { version: "1.0.0", date: "2026-12-19", notes: ["First release"] } ],
-  reviews: [ { name: "A. User", initials: "AU", rating: 5, accent: "", text: "…", when: "1 week ago" } ],
+  reviews: [], // add verified reviews only when real
 }
 ```
 
@@ -124,13 +124,14 @@ The site downloads that URL in place (via a hidden link, no redirect to GitHub),
 4. Placeholder entries whose `downloadUrl` points to a missing local file still show the "Demo build" notice. Once a real file or release URL is reachable, the download starts right from the site.
 
 ### Change text, links, socials
-Everything is plain HTML. Placeholders to replace before launch:
+Everything is plain HTML. Current values to keep up to date:
 - Donation details on the home page - the Touch 'n Go account number `121563237174` is shown in `index.html` under `#support`, with a copy button. If the number changes, update both the visible number and its `#tngNumber` element.
 - No direct address is published on the site; people can get in touch through the Instagram and X links.
-- Social links in the footer now point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`
-- Press kit button on `about.html`
-- Stats on the about page (10 releases, 290K+ downloads, etc.)
-- The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app. **Grandma's Flowers V0.3** is live in the catalogue and downloads from its GitHub Release asset.
+- Social links in the footer point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`.
+- Press kit panel on `about.html` says "coming soon" until files are ready.
+- Stats on the about page are truthful for now: **1 release shipped, 0 downloads, building since 2026, 0 ads served**.
+- **Grandma's Flowers V0.3** is the only release in the catalogue and downloads from its GitHub Release asset; ratings, reviews and download counts are 0 until they are real. Add future releases to `data.js` with real details only.
+- Screenshots are hidden unless a release has a `screenshots` array of image paths/labels in `data.js`.
 
 ### Change colours / fonts
 All design tokens are at the top of **`assets/css/style.css`** under `:root` (the **midnight** theme) and `[data-theme="sunset"]` (the **sunset** theme). Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on midnight, `#5B1F0D` on sunset). The drifting background blobs and bubbles are coloured by `--blob-*` and `--bubble-*` in the same two blocks.
@@ -198,26 +199,18 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 
 ---
 
-## 5. What is still a demo (needs wiring before launch)
+## 5. What is still coming soon
 
-| Feature | Current state | To make it real |
-|---|---|---|
-| APK download button | Grandma's Flowers downloads from its GitHub Release; the other catalogue entries still show a "Demo build" toast because their `/apk/*.apk` files don't exist yet | Upload real APKs or create GitHub Releases and update `data.js` |
-| Donation section | Displays the Touch 'n Go account number `121563237174` with a copy button | Update the number in `index.html` under `#support` if it changes |
-| Press kit button | Placeholder link | Link to a PDF/ZIP |
-| Legal pages | Generic starter text | Review/adapt for your one-person studio |
-| Social links | Linked to Instagram and X | Update the URLs in `index.html` footer and sync |
-| Screenshots | Generated gradients with labels | Replace the `.shot` placeholders with real `<img>` tags in `data.js`/`app.js` |
+The example/fictional catalogue entries and fake stats have been removed. Current truthful state:
 
-### Sample content written for the layout (replace with your real details)
-These were invented so the pages look complete. They are **not** claims about CJY STUDIOS yet:
-
-- **Release catalogue** in `assets/js/data.js` — 8 fictional games (Neon Drift, Pixel Vanguard, …) plus the Math & Additional Math Generator app, with placeholder versions, ratings, sizes, download counts, reviews and changelogs. **Grandma's Flowers V0.3** is a real entry whose `downloadUrl` points to its GitHub Release asset (`CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`). Keep the ones that are yours, edit or delete the rest.
-- **Stats** — "10 releases", "290K+ downloads", "2019 building since" on the about page.
-- **Timeline & maker** on `about.html` — the 2019–2026 milestones and the single CJY maker card.
-- **Reviews** — shown on each release page come from the `reviews` array in `data.js`.
-
-The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making free games for Android & PC, plus practical applications** — edit any sentence in the HTML if you want different wording.
+- **Catalogue** — only **Grandma's Flowers V0.3** is listed in `assets/js/data.js` (real GitHub Release asset at `CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`; rating `0`, downloads `0`, reviews `[]`). Add future games and apps slowly as real entries are ready.
+- **Stats** — About page shows 1 release shipped, 0 downloads, building since 2026, 0 ads served.
+- **Timeline** — only the real 2026 launch milestone is listed.
+- **Screenshots** — removed from the release page until real images are added to a `screenshots` array.
+- **Press kit** — marked "coming soon" until real files are linked.
+- **Donation section** — displays the Touch 'n Go account number `121563237174` with a copy button.
+- **Social links** — Instagram and X.
+- **Legal pages** — starter text; review before relying on it.
 
 ---
 
@@ -238,6 +231,6 @@ The copy describes CJY STUDIOS as a **one-person indie studio by CJY, making fre
 
 1. Open the site locally and click through every page.
 2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, an app-request form, PC download links alongside APKs).
-3. Add your real APKs + game and app info to `data.js`.
-4. Deploy to GitHub Pages or Netlify Drop.
-5. Replace the placeholder links, socials and forms.
+3. Add real APKs, browser versions, game/app info and screenshots to `data.js` as they are ready.
+4. Push to `main` — GitHub is connected to Cloudflare Pages and deploys automatically.
+5. Keep stats, ratings, reviews and download counts at 0 until they are real.
