@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>(function(){document.documentElement.classList.add('js');var h=new Date().getHours(),p=(h>=19||h<6)?'midnight':'sunset',t=p;try{localStorage.removeItem('cjy-theme');var s=sessionStorage.getItem('cjy-theme-preview');if(s){var o=JSON.parse(s);if(o&&o.period===p&&(o.theme==='sunset'||o.theme==='midnight'))t=o.theme;}}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='midnight'?'#070a1a':'#fff0dd');})();</script>
+  <script>(function(){document.documentElement.classList.add('js');var h=new Date().getHours(),p=(h>=19||h<6)?'midnight':'sunset';document.documentElement.setAttribute('data-theme',p);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',p==='midnight'?'#070a1a':'#fff0dd');})();</script>
 </head>
 <body>
 
@@ -54,7 +54,6 @@
       <a class="nav-link" href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><span data-theme-icon></span></button>
       <a class="btn btn-primary btn-sm" href="games.html">Browse library</a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
@@ -93,7 +92,7 @@
         <h2>2. What this website collects</h2>
         <p class="mt-3">The site is static. It does not include analytics scripts, advertising networks, social trackers or third-party pixels.</p>
         <ul class="mt-3 stack stack-2" style="list-style:none">
-          <li class="text-sm">• <strong>Theme preview</strong> — if you tap the theme toggle, your choice is kept in your browser's <span class="mono">sessionStorage</span> until the next day/night boundary; otherwise the site picks sunset or midnight from your device's clock.</li>
+          <li class="text-sm">• <strong>Theme</strong> — no theme preference is stored. The site automatically shows the sunset theme from 06:00 to 18:59 and the midnight theme from 19:00 to 05:59 using your device's local clock.</li>
           <li class="text-sm">• <strong>Saved releases</strong> — a list of game and app IDs kept in <span class="mono">localStorage</span> for the favourites feature.</li>
           <li class="text-sm">• <strong>Hosting logs</strong> — the site's hosting provider may keep standard server logs (IP address, user agent, requested file) for security and abuse prevention.</li>
         </ul>

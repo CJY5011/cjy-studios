@@ -29,7 +29,6 @@
   };
 
   /* ---------- theme: sunset by day, midnight after 7:00 pm ---------------- */
-  const THEME_KEY = "cjy-theme-preview";
   const SUNSET_START_HOUR = 6;
   const MIDNIGHT_START_HOUR = 19;
 
@@ -38,66 +37,25 @@
     return h >= MIDNIGHT_START_HOUR || h < SUNSET_START_HOUR ? "midnight" : "sunset";
   }
 
-  function readThemePreview(period) {
-    try {
-      const raw = sessionStorage.getItem(THEME_KEY);
-      if (!raw) return null;
-      const saved = JSON.parse(raw);
-      if (saved && saved.period === period && (saved.theme === "sunset" || saved.theme === "midnight")) {
-        return saved.theme;
-      }
-    } catch (e) {}
-    return null;
-  }
-
-  function saveThemePreview(theme, period) {
-    try { sessionStorage.setItem(THEME_KEY, JSON.stringify({ theme: theme, period: period })); } catch (e) {}
-  }
-
-  function clearThemePreview() {
-    try { sessionStorage.removeItem(THEME_KEY); } catch (e) {}
-  }
-
   function applyTheme(theme) {
     const isMidnight = theme === "midnight";
     const root = document.documentElement;
     root.classList.add("theme-switching");
     root.setAttribute("data-theme", theme);
-    $$("[data-theme-icon]").forEach((el) => {
-      el.innerHTML = isMidnight
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-    });
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", isMidnight ? "#070a1a" : "#fff0dd");
-    $$("[data-theme-toggle]").forEach((btn) => {
-      const label = isMidnight ? "Midnight theme — switch to sunset" : "Sunset theme — switch to midnight";
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
-    });
     window.setTimeout(() => root.classList.remove("theme-switching"), 80);
   }
 
   function initTheme() {
     let period = periodForTime(new Date());
-    let active = readThemePreview(period) || period;
-    applyTheme(active);
-
-    $$("[data-theme-toggle]").forEach((btn) =>
-      on(btn, "click", () => {
-        active = active === "midnight" ? "sunset" : "midnight";
-        saveThemePreview(active, period);
-        applyTheme(active);
-      })
-    );
+    applyTheme(period);
 
     const syncWithClock = () => {
       const nextPeriod = periodForTime(new Date());
       if (nextPeriod === period) return;
       period = nextPeriod;
-      active = period;
-      clearThemePreview();
-      applyTheme(active);
+      applyTheme(period);
     };
     setInterval(syncWithClock, 30000);
     document.addEventListener("visibilitychange", syncWithClock);

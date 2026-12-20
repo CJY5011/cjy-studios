@@ -214,7 +214,7 @@ The example/fictional catalogue entries and fake stats have been removed. Curren
 
 ## 6. Design system at a glance
 
-- **Time-of-day themes (local device time)**: **Sunset** (warm orange) from 06:00 to 18:59, switching automatically to **Midnight** (deep navy) from 19:00 to 05:59. The theme is re-checked every 30 seconds and when the tab regains focus. The header toggle previews the other theme for the current part of the day only; at the next day/night boundary the automatic theme takes over again.
+- **Time-of-day themes (local device time)**: **Sunset** (warm orange) from 06:00 to 18:59, switching automatically to **Midnight** (deep navy) from 19:00 to 05:59. The theme is re-checked every 30 seconds and when the tab regains focus. There is no manual theme toggle — the site strictly follows the device's local day/night cycle.
 - **Animated background**: four slow drifting blurred colour blobs and eight rising bubbles behind the content (`.page-glow`), tinted per theme with `--blob-*` / `--bubble-*` tokens. Motion is disabled automatically with `prefers-reduced-motion`.
 - **Sunset palette** `#BF3F0D` burnt orange · `#B02A5E` rose · `#B45309` amber on `#FFF0DD` cream.
 - **Midnight palette** `#7461F5` indigo-violet · `#2EE6B6` mint · `#FFC65C` starlight amber on `#070A1A` navy.
