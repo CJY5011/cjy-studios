@@ -75,9 +75,9 @@
       <div class="row-between mt-4" style="align-items:flex-end">
         <div>
           <span class="eyebrow">The library</span>
-          <h1 class="mt-2">Every game and application I've shipped.</h1>
-          <p class="lead mt-2">Every release is free — games and applications, with more added over time. Android builds download as signed APKs straight from each page.</p>
-          <p class="text-sm muted mt-2">Games you've played most recently appear at the top — just scroll down to see everything.</p>
+          <h1 class="mt-2" id="libTitle">Every game and application I've shipped.</h1>
+          <p class="lead mt-2" id="libLead">Every release is free — games and applications, with more added over time. Android builds download as signed APKs straight from each page.</p>
+          <p class="text-sm muted mt-2" id="libNote">Games you've played most recently appear at the top — just scroll down to see everything.</p>
         </div>
         <div class="stack stack-2" style="text-align:right">
           <span class="text-sm muted" id="libCount">1 result</span>
@@ -92,6 +92,12 @@
 
       <!-- Grid -->
       <div class="grid grid-auto" id="libraryGrid"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="libEmpty" hidden>
+        <h3 class="mt-2" id="libEmptyTitle">No releases yet</h3>
+        <p class="text-sm mt-2" id="libEmptyText">New releases will appear here when they're ready.</p>
+      </div>
     </div>
   </section>
 
@@ -116,8 +122,8 @@
       <div class="footer-col">
         <h6>Library</h6>
         <ul>
-          <li><a href="games.html">Games</a></li>
-          <li><a href="games.html">Apps</a></li>
+          <li><a href="games.html?type=Game">Games</a></li>
+          <li><a href="games.html?type=App">Apps</a></li>
         </ul>
       </div>
 

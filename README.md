@@ -39,8 +39,8 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Support the studio" Touch 'n Go donation section |
-| `games.html` | **Library** | Games and apps together in one scrolling grid; no search/filters — most recently played games are sorted to the top |
+| `index.html` | **Home** | Hero, highlights, Games / Apps chooser buttons section, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Support the studio" Touch 'n Go donation section |
+| `games.html` | **Library** | Games and apps together in one scrolling grid; no search/filters — most recently played games are sorted to the top. `?type=Game` and `?type=App` open the dedicated Games and Apps sections (with an empty state when a section has no releases yet) |
 | `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner with background image and square game picture, tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `about.html` | **About** | Story, values, maker (CJY) |
