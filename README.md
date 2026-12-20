@@ -39,7 +39,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Two ways to play" section (browser play vs APK install), "Support the studio" Touch 'n Go donation section |
+| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
@@ -57,6 +57,8 @@ CJY STUDIO/
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
 │  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, search/filter, modals, toasts
 │  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
+├─ play/
+│  └─ grandmas-flowers/  ← browser-playable game files (index.html, style.css, data/, src/, assets/)
 ├─ favicon.ico
 ├─ apk/                  ← put your real .apk files here
 └─ tools/                ← local preview server, footer sync / HTML checker, make-logo.ps1 (dev only)
@@ -68,6 +70,8 @@ CJY STUDIO/
 
 ### Add a game or app, or edit one
 Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for compatibility; it holds both games and apps). Every card, filter, related section and detail page updates automatically.
+
+**Browser-playable games:** the home page's "Play in your browser" section currently features **Grandma's Flowers V0.3** at `play/grandmas-flowers/` (`https://cjystudios.pages.dev/play/grandmas-flowers/`). It is the first and only browser-playable release for testing; to add another, copy its web game files into `play/<id>/`, add `playUrl: "play/<id>/"` to its `GAMES` entry, and add a matching card to `#play` in `index.html`.
 
 ```js
 {

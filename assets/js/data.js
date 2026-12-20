@@ -9,8 +9,9 @@
       https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.apk
       Remote release URLs download in place without sending players to GitHub.
    3. Set featured: true to sort it towards the top of the library.
-   4. Use type: "Game" or type: "App" — the library can filter by either.
-   5. Add any new genre to the genre chips in games.html.
+   4. Optional: add playUrl (for example "play/my-game/") for a browser-playable release.
+   5. Use type: "Game" or type: "App" — the library can filter by either.
+   6. Add any new genre to the genre chips in games.html.
    ========================================================================== */
 
 const GAMES = [
@@ -33,6 +34,7 @@ const GAMES = [
     c2: "#34d399",
     glyph: "✿",
     downloadUrl: "https://github.com/CJY5011/Grandmas-Flowers-V0.1/releases/download/v0.3/GrandmasFlowers.apk",
+    playUrl: "play/grandmas-flowers/",
     sha: "e17a3ef3012f9f7bb886cd6e8713db61b6158dd95045e3a20632a875859c5873",
     short:
       "A cozy pixel-art farming game: tend a quiet countryside garden, grow ten kinds of flowers and let the days pass at their own pace.",
