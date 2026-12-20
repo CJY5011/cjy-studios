@@ -375,43 +375,39 @@
     const grid = $("#libraryGrid");
     if (!grid) return;
 
-    const countEl = $("#libCount");
-    const emptyEl = $("#libEmpty");
     const params = new URLSearchParams(location.search);
     const rawType = (params.get("type") || "").toLowerCase();
     const typeFilter = rawType === "game" || rawType === "games" ? "Game" : rawType === "app" || rawType === "apps" ? "App" : "";
 
-    if (typeFilter) {
-      const label = typeFilter === "Game" ? "Games" : "Apps";
-      const lower = typeFilter === "Game" ? "games" : "apps";
-      document.title = label + " — CJY STUDIOS";
-      const titleEl = $("#libTitle");
-      const leadEl = $("#libLead");
-      const noteEl = $("#libNote");
-      if (titleEl) titleEl.textContent = label + ".";
-      if (leadEl) {
-        leadEl.textContent = typeFilter === "Game"
-          ? "Free games for Android and PC, with more added over time. Android builds download as signed APKs straight from each page."
-          : "Free practical applications, with more added over time. Android builds will download as signed APKs straight from each page.";
-      }
-      if (noteEl) {
-        if (typeFilter === "App") noteEl.hidden = true;
-        else noteEl.textContent = "Games you've played most recently appear at the top — just scroll down to see everything.";
-      }
-      const emptyTitle = $("#libEmptyTitle");
-      const emptyText = $("#libEmptyText");
-      if (emptyTitle) emptyTitle.textContent = "No " + lower + " yet";
-      if (emptyText) emptyText.textContent = "New " + lower + " will appear here as they're ready.";
-      $$("[data-lib-type]").forEach((btn) => {
-        const active = btn.dataset.libType === typeFilter;
-        btn.classList.toggle("is-current", active);
-        if (active) btn.setAttribute("aria-current", "page");
-        else btn.removeAttribute("aria-current");
-      });
-    }
+    // With no section chosen, only the Games / Apps buttons are shown.
+    if (!typeFilter) return;
 
+    const label = typeFilter === "Game" ? "Games" : "Apps";
+    const lower = typeFilter === "Game" ? "games" : "apps";
+    document.title = label + " — CJY STUDIOS";
+
+    const headEl = $("#libHead");
+    const resultsEl = $("#libResults");
+    if (headEl) headEl.hidden = false;
+    if (resultsEl) resultsEl.hidden = false;
+
+    const titleEl = $("#libTitle");
+    if (titleEl) titleEl.textContent = label + ".";
+    const emptyTitle = $("#libEmptyTitle");
+    const emptyText = $("#libEmptyText");
+    if (emptyTitle) emptyTitle.textContent = "No " + lower + " yet";
+    if (emptyText) emptyText.textContent = "New " + lower + " will appear here as they're ready.";
+    $$("[data-lib-type]").forEach((btn) => {
+      const active = btn.dataset.libType === typeFilter;
+      btn.classList.toggle("is-current", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+
+    const countEl = $("#libCount");
+    const emptyEl = $("#libEmpty");
     const recentOrder = new Map(recentPlays().map((item, index) => [item.id, index]));
-    const list = GAMES.filter((g) => !typeFilter || g.type === typeFilter).sort((a, b) => {
+    const list = GAMES.filter((g) => g.type === typeFilter).sort((a, b) => {
       const ra = recentOrder.has(a.id) ? recentOrder.get(a.id) : Infinity;
       const rb = recentOrder.has(b.id) ? recentOrder.get(b.id) : Infinity;
       if (ra !== rb) return ra - rb;

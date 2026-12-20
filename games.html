@@ -72,16 +72,12 @@
         <span class="current">Library</span>
       </nav>
 
-      <div class="row-between mt-4" style="align-items:flex-end">
+      <div class="row-between mt-4" id="libHead" hidden style="align-items:flex-end">
         <div>
-          <span class="eyebrow">The library</span>
-          <h1 class="mt-2" id="libTitle">Every game and application I've shipped.</h1>
-          <p class="lead mt-2" id="libLead">Every release is free — games and applications, with more added over time. Android builds download as signed APKs straight from each page.</p>
-          <p class="text-sm muted mt-2" id="libNote">Games you've played most recently appear at the top — just scroll down to see everything.</p>
+          <h1 class="mt-2" id="libTitle">Games.</h1>
         </div>
         <div class="stack stack-2" style="text-align:right">
-          <span class="text-sm muted" id="libCount">1 result</span>
-          <span class="badge badge-mint badge-dot">All builds verified</span>
+          <span class="text-sm muted" id="libCount"></span>
         </div>
       </div>
     </div>
@@ -96,13 +92,14 @@
         <a class="btn btn-mint btn-lg" href="games.html?type=App" data-lib-type="App">Apps</a>
       </div>
 
-      <!-- Grid -->
-      <div class="grid grid-auto" id="libraryGrid"></div>
+      <!-- Results (shown after choosing a section) -->
+      <div class="stack stack-6" id="libResults" hidden>
+        <div class="grid grid-auto" id="libraryGrid"></div>
 
-      <!-- Empty state -->
-      <div class="empty-state" id="libEmpty" hidden>
-        <h3 class="mt-2" id="libEmptyTitle">No releases yet</h3>
-        <p class="text-sm mt-2" id="libEmptyText">New releases will appear here when they're ready.</p>
+        <div class="empty-state" id="libEmpty" hidden>
+          <h3 class="mt-2" id="libEmptyTitle">No releases yet</h3>
+          <p class="text-sm mt-2" id="libEmptyText">New releases will appear here when they're ready.</p>
+        </div>
       </div>
     </div>
   </section>
