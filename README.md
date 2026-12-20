@@ -44,7 +44,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 | `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner, optional screenshots + lightbox (shown when a release has `screenshots`), tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
-| `about.html` | **About** | Story, values, maker (CJY), social contact panel, press kit |
+| `about.html` | **About** | Story, values, maker (CJY) |
 | `privacy.html`, `terms.html` | Legal | Policies including browser game/application terms (`terms.html#browser-play`) — review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
@@ -128,7 +128,6 @@ Everything is plain HTML. Current values to keep up to date:
 - Donation details on the home page - the Touch 'n Go account number `121563237174` is shown in `index.html` under `#support`, with a copy button. If the number changes, update both the visible number and its `#tngNumber` element.
 - No direct address is published on the site; people can get in touch through the Instagram and X links.
 - Social links in the footer point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`.
-- Press kit panel on `about.html` says "coming soon" until files are ready.
 - Stats on the about page are truthful for now: **1 release shipped, 0 downloads, building since 2026, 0 ads served**.
 - **Grandma's Flowers V0.3** is the only release in the catalogue and downloads from its GitHub Release asset; ratings, reviews and download counts are 0 until they are real. Add future releases to `data.js` with real details only.
 - Screenshots are hidden unless a release has a `screenshots` array of image paths/labels in `data.js`.
@@ -206,7 +205,6 @@ The example/fictional catalogue entries and fake stats have been removed. Curren
 - **Catalogue** — only **Grandma's Flowers V0.3** is listed in `assets/js/data.js` (real GitHub Release asset at `CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`; rating `0`, downloads `0`, reviews `[]`). Add future games and apps slowly as real entries are ready.
 - **Stats** — About page shows 1 release shipped, 0 downloads, building since 2026, 0 ads served.
 - **Screenshots** — removed from the release page until real images are added to a `screenshots` array.
-- **Press kit** — marked "coming soon" until real files are linked.
 - **Donation section** — displays the Touch 'n Go account number `121563237174` with a copy button.
 - **Social links** — Instagram and X.
 - **Legal pages** — starter text; review before relying on it.
