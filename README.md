@@ -119,7 +119,7 @@ The site downloads that URL in place (via a hidden link, no redirect to GitHub),
 Everything is plain HTML. Placeholders to replace before launch:
 - Donation details on the home page - the Touch 'n Go account number `121563237174` is shown in `index.html` under `#support`, with a copy button. If the number changes, update both the visible number and its `#tngNumber` element.
 - Email `hello@cjystudios.example` (about, privacy, terms)
-- Social links `href="#"` in `index.html` footer
+- Social links in the footer now point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`
 - Press kit button on `about.html`
 - Stats on the about page (10 releases, 290K+ downloads, etc.)
 - The Math & Additional Math Generator entry in `data.js` (version, size, rating, downloads, reviews, SHA-256, APK file) is a placeholder for your real app. **Grandma's Flowers V0.3** is live in the catalogue and downloads from its GitHub Release asset.
@@ -199,7 +199,7 @@ Buy `cjystudios.com` (or similar) from any registrar, then add it in your host's
 | Contact form | Shows a success toast, sends nothing | Use a free form service (Formspree, Buttondown, MailerLite) or a `mailto:` link |
 | Press kit button | Placeholder link | Link to a PDF/ZIP |
 | Legal pages | Generic starter text | Review/adapt for your one-person studio |
-| Social links | `#` | Paste your real URLs |
+| Social links | Linked to Instagram and X | Update the URLs in `index.html` footer and sync |
 | Screenshots | Generated gradients with labels | Replace the `.shot` placeholders with real `<img>` tags in `data.js`/`app.js` |
 
 ### Sample content written for the layout (replace with your real details)
