@@ -40,7 +40,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 | File | Page | What it's for |
 |---|---|---|
 | `index.html` | **Home** | Hero, highlights, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
-| `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
+| `games.html` | **Library** | Games and apps together in one scrolling grid; no search/filters — most recently played games are sorted to the top |
 | `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner, optional screenshots + lightbox (shown when a release has `screenshots`), tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
@@ -55,7 +55,7 @@ CJY STUDIO/
 ├─ assets/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
-│  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, search/filter, modals, toasts
+│  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, recently-played sorting, modals, toasts
 │  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
 ├─ play/
 │  └─ grandmas-flowers/  ← browser-playable game files (index.html, style.css, data/, src/, assets/)
@@ -69,19 +69,20 @@ CJY STUDIO/
 ## 3. Make it yours
 
 ### Add a game or app, or edit one
-Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for compatibility; it holds both games and apps). Every card, filter, related section and detail page updates automatically.
+Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for compatibility; it holds both games and apps). Every card, related section and detail page updates automatically.
 
 **Browser versions (games and applications):** the home page's "Play in your browser" section currently features **Grandma's Flowers V0.3** at `play/grandmas-flowers/` (`https://cjystudios.pages.dev/play/grandmas-flowers/`). It is the first and only browser-playable release for testing. The site is ready for future browser versions:
 - For a **game**, add `playUrl: "play/<id>/"` to its `GAMES` entry — its library card and release page then show a **Play in browser** button automatically.
 - For an **application**, add `useUrl: "tools/<id>/"` — its library card and release page show a **Use in browser** button automatically.
 - Copy the web files into `play/<id>/` (games) or `tools/<id>/` (apps) and, if you want it featured on the home page, add a card to `#play` (games) or replace the coming-soon card in `#browser-apps` (apps).
 - Browser use is covered by the "Playing games and using applications on this website" section in `terms.html` (`#browser-play`).
+- Clicking any browser action (`data-play-id`) records that game's ID and timestamp in `localStorage` (`cjy-recent-plays`), and the library sorts the most recently played games to the top.
 
 ```js
 {
   id: "my-app",                  // used in product.html?id=my-app (no spaces)
   title: "My App",
-  type: "App",                   // "Game" or "App" — apps get an App badge and their own library filter
+  type: "App",                   // "Game" or "App" — apps get an App badge on their library card
   tagline: "One-line hook shown on cards.",
   genre: "Education",            // category; also add it to the category chips in games.html if it's new
   tags: ["Offline", "Math"],

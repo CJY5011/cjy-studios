@@ -57,9 +57,6 @@
     </nav>
 
     <div class="header-actions">
-      <button class="icon-btn" id="searchToggle" aria-label="Search the library" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-      </button>
       <a class="btn btn-primary btn-sm" href="games.html">Browse library</a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
@@ -67,17 +64,7 @@
     </div>
   </div>
 
-  <div class="search-panel" id="searchPanel" hidden>
-    <div class="container">
-      <form role="search">
-        <div class="input-group">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-          <input class="input" type="search" name="q" placeholder="Search games, apps, genres or tags…" aria-label="Search the library">
-        </div>
-        <button class="btn btn-primary" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
+
 </header>
 
 <main>
@@ -195,7 +182,7 @@
       </div>
 
       <div class="grid grid-2" style="align-items:stretch">
-        <a class="card card-hover reveal" href="play/grandmas-flowers/" style="padding:10px;display:flex;align-items:center" aria-label="Play Grandma's Flowers in your browser">
+        <a class="card card-hover reveal" href="play/grandmas-flowers/" data-play-id="grandmas-flowers" style="padding:10px;display:flex;align-items:center" aria-label="Play Grandma's Flowers in your browser">
           <div class="play-preview">
             <img src="assets/img/grandmas-flowers-main.png" alt="Grandma's Flowers key art — Grandma waving in her flower garden" loading="lazy">
             <span class="badge badge-mint badge-dot" style="position:absolute;top:14px;left:14px;z-index:2;background:rgba(8,8,14,.62);border-color:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px)">Playable in browser</span>
@@ -219,7 +206,7 @@
             <span class="tag">Music</span>
           </div>
           <div class="row mt-6">
-            <a class="btn btn-primary btn-lg" href="play/grandmas-flowers/">
+            <a class="btn btn-primary btn-lg" href="play/grandmas-flowers/" data-play-id="grandmas-flowers">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               Play Grandma's Flowers
             </a>
@@ -359,8 +346,8 @@
       <div class="footer-col">
         <h6>Library</h6>
         <ul>
-          <li><a href="games.html?type=Game">Games</a></li>
-          <li><a href="games.html?type=App">Apps</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="games.html">Apps</a></li>
         </ul>
       </div>
 

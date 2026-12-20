@@ -62,13 +62,11 @@
     window.addEventListener("focus", syncWithClock);
   }
 
-  /* ---------- header, nav, search ---------------------------------------- */
+  /* ---------- header, nav ------------------------------------------------ */
   function initHeader() {
     const header = $(".site-header");
     const nav = $("#primaryNav");
     const navToggle = $("#navToggle");
-    const searchToggle = $("#searchToggle");
-    const searchPanel = $("#searchPanel");
 
     const onScroll = () => {
       if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -82,32 +80,32 @@
       const open = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(open));
     });
+  }
 
-    on(searchToggle, "click", () => {
-      if (!searchPanel) return;
-      const isHidden = searchPanel.hasAttribute("hidden");
-      searchPanel.toggleAttribute("hidden", !isHidden);
-      searchToggle.setAttribute("aria-expanded", String(isHidden));
-      if (isHidden) {
-        const input = $("input", searchPanel);
-        if (input) setTimeout(() => input.focus(), 40);
-      }
+  /* ---------- recently played tracking ----------------------------------- */
+  const RECENT_KEY = "cjy-recent-plays";
+
+  function recentPlays() {
+    try {
+      const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      return Array.isArray(list) ? list.filter((item) => item && item.id) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function markPlayed(id) {
+    if (!id) return;
+    const list = recentPlays().filter((item) => item.id !== id);
+    list.unshift({ id: id, at: Date.now() });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+  }
+
+  function initRecentPlays() {
+    document.addEventListener("click", (e) => {
+      const link = e.target && e.target.closest ? e.target.closest("[data-play-id]") : null;
+      if (link) markPlayed(link.dataset.playId);
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && searchPanel && !searchPanel.hasAttribute("hidden")) {
-        searchPanel.setAttribute("hidden", "");
-        searchToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    $$(".search-panel form").forEach((form) =>
-      on(form, "submit", (e) => {
-        e.preventDefault();
-        const q = $("input", form).value.trim();
-        window.location.href = "games.html" + (q ? "?q=" + encodeURIComponent(q) : "");
-      })
-    );
   }
 
   /* ---------- game card rendering ---------------------------------------- */
@@ -120,7 +118,7 @@
     if (g.isNew) badges.push('<span class="badge badge-mint badge-dot">New</span>');
     const actions = browserUrl
       ? '<div class="game-card-actions">' +
-          '<a class="btn btn-primary" href="' + browserUrl + '">' + icon.play + " " + CJY.browserLabel(g) + "</a>" +
+          '<a class="btn btn-primary" href="' + browserUrl + '" data-play-id="' + g.id + '">' + icon.play + " " + CJY.browserLabel(g) + "</a>" +
           '<a class="btn btn-outline" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
         "</div>"
       : '<a class="btn btn-download" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>";
@@ -374,106 +372,20 @@
     const grid = $("#libraryGrid");
     if (!grid) return;
 
-    const searchInput = $("#libSearch");
-    const sortSelect = $("#libSort");
     const countEl = $("#libCount");
-    const emptyEl = $("#libEmpty");
-    const chips = $$("[data-genre]", $("#genreChips") || document);
-    const typeChips = $$("[data-type]", $("#typeChips") || document);
-    const viewBtns = $$("[data-view]", $("#viewToggle") || document);
-
-    const params = new URLSearchParams(location.search);
-    const rawType = (params.get("type") || "all").toLowerCase();
-    const startType = rawType === "game" || rawType === "games" ? "Game" : rawType === "app" || rawType === "apps" ? "App" : "All";
-    const startGenre = params.get("genre") || "All";
-    const state = {
-      q: params.get("q") || "",
-      type: startType,
-      genre: GENRES.includes(startGenre) || startGenre === "All" ? startGenre : "All",
-      sort: params.get("sort") || "featured",
-      view: "grid",
-    };
-
-    if (searchInput) searchInput.value = state.q;
-    if (sortSelect) sortSelect.value = state.sort;
-    chips.forEach((c) => c.classList.toggle("is-active", c.dataset.genre === state.genre));
-    typeChips.forEach((c) => c.classList.toggle("is-active", c.dataset.type === state.type));
-
-    function apply() {
-      let list = GAMES.slice();
-      const q = state.q.toLowerCase().trim();
-
-      if (q) {
-        list = list.filter((g) =>
-          (g.title + " " + g.type + " " + g.tagline + " " + g.genre + " " + g.tags.join(" ") + " " + (g.short || "") + " " + (g.description || "") + " " + (g.features || []).join(" ")).toLowerCase().includes(q)
-        );
-      }
-      if (state.type !== "All") list = list.filter((g) => g.type === state.type);
-      if (state.genre !== "All") list = list.filter((g) => g.genre === state.genre);
-
-      switch (state.sort) {
-        case "newest": list.sort((a, b) => b.updated.localeCompare(a.updated)); break;
-        case "rating": list.sort((a, b) => b.rating - a.rating); break;
-        case "az": list.sort((a, b) => a.title.localeCompare(b.title)); break;
-        case "downloads": list.sort((a, b) => parseFloat(b.downloads) - parseFloat(a.downloads)); break;
-        default: list.sort((a, b) => Number(b.featured) - Number(a.featured));
-      }
-
-      grid.innerHTML = list.map((g) => cardHTML(g, { list: state.view === "list" })).join("");
-      grid.classList.toggle("grid-auto", state.view === "grid");
-      grid.classList.toggle("stack", state.view === "list");
-      grid.classList.toggle("stack-4", state.view === "list");
-      grid.style.display = state.view === "list" ? "flex" : "";
-      if (state.view === "list") grid.style.flexDirection = "column";
-
-      if (countEl) countEl.textContent = list.length + (list.length === 1 ? " result" : " results");
-      if (emptyEl) emptyEl.hidden = list.length !== 0;
-
-      bindFavourites(grid);
-      observeReveals(grid);
-    }
-
-    on(searchInput, "input", (e) => { state.q = e.target.value; apply(); });
-
-    on(sortSelect, "change", (e) => { state.sort = e.target.value; apply(); });
-
-    chips.forEach((chip) =>
-      on(chip, "click", () => {
-        chips.forEach((c) => c.classList.remove("is-active"));
-        chip.classList.add("is-active");
-        state.genre = chip.dataset.genre;
-        apply();
-      })
-    );
-
-    typeChips.forEach((chip) =>
-      on(chip, "click", () => {
-        typeChips.forEach((c) => c.classList.remove("is-active"));
-        chip.classList.add("is-active");
-        state.type = chip.dataset.type;
-        apply();
-      })
-    );
-
-    viewBtns.forEach((btn) =>
-      on(btn, "click", () => {
-        viewBtns.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state.view = btn.dataset.view;
-        apply();
-      })
-    );
-
-    on($("#libReset"), "click", () => {
-      state.q = ""; state.type = "All"; state.genre = "All"; state.sort = "featured";
-      if (searchInput) searchInput.value = "";
-      if (sortSelect) sortSelect.value = "featured";
-      chips.forEach((c) => c.classList.toggle("is-active", c.dataset.genre === "All"));
-      typeChips.forEach((c) => c.classList.toggle("is-active", c.dataset.type === "All"));
-      apply();
+    const recentOrder = new Map(recentPlays().map((item, index) => [item.id, index]));
+    const list = GAMES.slice().sort((a, b) => {
+      const ra = recentOrder.has(a.id) ? recentOrder.get(a.id) : Infinity;
+      const rb = recentOrder.has(b.id) ? recentOrder.get(b.id) : Infinity;
+      if (ra !== rb) return ra - rb;
+      return Number(b.featured) - Number(a.featured);
     });
 
-    apply();
+    grid.innerHTML = list.map((g) => cardHTML(g)).join("");
+    if (countEl) countEl.textContent = list.length + (list.length === 1 ? " result" : " results");
+
+    bindFavourites(grid);
+    observeReveals(grid);
   }
 
   /* ---------- release detail page (game or app) -------------------------- */
@@ -521,6 +433,7 @@
       btn.hidden = !browserUrl;
       if (browserUrl) {
         btn.href = browserUrl;
+        btn.dataset.playId = g.id;
         btn.setAttribute("aria-label", CJY.browserLabel(g) + " — " + g.title);
       }
     });
@@ -800,6 +713,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initHeader();
+    initRecentPlays();
     mountGameGrids();
     initLibrary();
     initGameDetail();

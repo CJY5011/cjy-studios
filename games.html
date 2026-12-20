@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library — Games &amp; Applications — CJY STUDIOS</title>
-  <meta name="description" content="Browse every CJY STUDIOS release: free games and practical applications. Filter by type or category and download signed APKs.">
+  <meta name="description" content="Browse every CJY STUDIOS release: free games and practical applications. Download signed APKs straight from each page.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CJY STUDIOS">
   <meta property="og:title" content="Library — Games &amp; Applications — CJY STUDIOS">
-  <meta property="og:description" content="Browse every CJY STUDIOS release: free games and practical applications. Filter by type or category and download signed APKs.">
+  <meta property="og:description" content="Browse every CJY STUDIOS release: free games and practical applications. Download signed APKs straight from each page.">
   <meta property="og:image" content="https://cjystudios.pages.dev/assets/img/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -54,26 +54,13 @@
       <a class="nav-link" href="about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="searchToggle" aria-label="Search the library" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-      </button>
       <a class="btn btn-primary btn-sm" href="install.html">Install guide</a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
     </div>
   </div>
-  <div class="search-panel" id="searchPanel" hidden>
-    <div class="container">
-      <form role="search">
-        <div class="input-group">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-          <input class="input" type="search" name="q" placeholder="Search games, apps, genres or tags…" aria-label="Search the library">
-        </div>
-        <button class="btn btn-primary" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
+
 </header>
 
 <main>
@@ -91,6 +78,7 @@
           <span class="eyebrow">The library</span>
           <h1 class="mt-2">Every game and application I've shipped.</h1>
           <p class="lead mt-2">Every release is free — games and applications, with more added over time. Android builds download as signed APKs straight from each page.</p>
+          <p class="text-sm muted mt-2">Games you've played most recently appear at the top — just scroll down to see everything.</p>
         </div>
         <div class="stack stack-2" style="text-align:right">
           <span class="text-sm muted" id="libCount">1 result</span>
@@ -103,73 +91,8 @@
   <section class="section-tight">
     <div class="container stack stack-6">
 
-      <!-- Toolbar -->
-      <div class="toolbar">
-        <div class="input-group">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-          <input class="input" id="libSearch" type="search" placeholder="Search games, apps, topics or tags…" aria-label="Search the library">
-        </div>
-
-        <div class="toolbar-divider" aria-hidden="true"></div>
-
-        <label class="sr-only" for="libSort">Sort releases</label>
-        <select class="select" id="libSort">
-          <option value="featured">Sort: Featured</option>
-          <option value="newest">Sort: Newest</option>
-          <option value="rating">Sort: Top rated</option>
-          <option value="downloads">Sort: Most downloaded</option>
-          <option value="az">Sort: A–Z</option>
-        </select>
-
-        <div class="view-toggle" id="viewToggle" role="group" aria-label="Layout">
-          <button type="button" data-view="grid" class="is-active" aria-label="Grid view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          </button>
-          <button type="button" data-view="list" aria-label="List view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Type + category chips -->
-      <div class="stack stack-2">
-        <div class="chip-scroll" id="typeChips" role="group" aria-label="Filter by type">
-          <button class="chip is-active" type="button" data-type="All">Everything</button>
-          <button class="chip" type="button" data-type="Game">Games</button>
-          <button class="chip" type="button" data-type="App">Apps</button>
-        </div>
-        <div class="chip-scroll" id="genreChips" role="group" aria-label="Filter by category">
-          <button class="chip is-active" type="button" data-genre="All">All categories</button>
-          <button class="chip" type="button" data-genre="Cozy">Cozy</button>
-        </div>
-      </div>
-
       <!-- Grid -->
       <div class="grid grid-auto" id="libraryGrid"></div>
-
-      <!-- Empty state -->
-      <div class="empty-state" id="libEmpty" hidden>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>
-        </div>
-        <h3 class="mt-2">No releases match that search</h3>
-        <p class="text-sm mt-2">Try a different keyword, or clear the filters to see everything in the library.</p>
-        <button class="btn btn-outline mt-4" id="libReset" type="button">Clear filters</button>
-      </div>
-
-      <!-- Pagination (layout example) -->
-      <div class="row-between mt-6">
-        <p class="text-xs muted">Showing all results · Page 1 of 1</p>
-        <nav class="pagination" aria-label="Pagination">
-          <button class="page-btn" type="button" aria-label="Previous page" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button class="page-btn is-active" type="button" aria-current="page">1</button>
-          <button class="page-btn" type="button" disabled aria-label="Next page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </nav>
-      </div>
     </div>
   </section>
 
@@ -206,8 +129,8 @@
       <div class="footer-col">
         <h6>Library</h6>
         <ul>
-          <li><a href="games.html?type=Game">Games</a></li>
-          <li><a href="games.html?type=App">Apps</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="games.html">Apps</a></li>
         </ul>
       </div>
 
