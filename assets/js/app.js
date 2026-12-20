@@ -696,6 +696,11 @@
     spy();
   }
 
+  /* ---------- simple toast buttons --------------------------------------- */
+  function initToastButtons() {
+    $$("[data-toast]").forEach((btn) => on(btn, "click", () => toast(btn.dataset.toast)));
+  }
+
   /* ---------- boot ------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
@@ -707,6 +712,7 @@
     initTabs();
     initAccordions();
     initDemos();
+    initToastButtons();
     initForms();
     initToTop();
     initYear();
