@@ -122,11 +122,14 @@
           '<a class="btn btn-outline" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
         "</div>"
       : '<a class="btn btn-download" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>";
+    const cover = g.coverImage
+      ? '<div class="cover has-image"><img class="cover-img" src="' + g.coverImage + '" alt="" loading="lazy"></div>'
+      : '<div class="cover" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="cover-glyph">' + g.glyph + "</span></div>";
     return (
       '<article class="game-card reveal' + isList + '" data-id="' + g.id + '">' +
         '<div class="game-card-media">' +
           '<a class="game-card-cover-link" href="product.html?id=' + g.id + '" aria-label="View ' + g.title + '">' +
-            '<div class="cover" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="cover-glyph">' + g.glyph + "</span></div>" +
+            cover +
           "</a>" +
           (badges.length ? '<div class="game-card-badges">' + badges.join("") + "</div>" : "") +
           '<button class="game-card-fav" type="button" data-fav="' + g.id + '" aria-label="Save ' + g.title + '" aria-pressed="false">' + icon.heart + "</button>" +

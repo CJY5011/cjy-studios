@@ -813,6 +813,22 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 }
 .rating svg { width: 13px; height: 13px; fill: currentColor; }
 
+/* Cover artwork image (library cards) */
+.cover.has-image { background: #0d0d15; }
+.cover.has-image::before,
+.cover.has-image::after { display: none; }
+.cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+.game-card:hover .cover-img { transform: scale(1.035); }
+
 /* Browser game preview image */
 .play-preview {
   position: relative;

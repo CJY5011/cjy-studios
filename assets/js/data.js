@@ -36,6 +36,7 @@ const GAMES = [
     c1: "#f472b6",
     c2: "#34d399",
     glyph: "✿",
+    coverImage: "assets/img/grandmas-flowers-main.png",
     downloadUrl: "https://github.com/CJY5011/Grandmas-Flowers-V0.1/releases/download/v0.3/GrandmasFlowers.apk",
     playUrl: "play/grandmas-flowers/",
     sha: "e17a3ef3012f9f7bb886cd6e8713db61b6158dd95045e3a20632a875859c5873",

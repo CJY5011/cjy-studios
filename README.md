@@ -95,7 +95,8 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   featured: true,                // shows on the home page
   isNew: true,                   // shows the green "New" badge
   c1: "#14b8a6", c2: "#0ea5e9",  // cover gradient colours
-  glyph: "∑",                    // big symbol on the cover (or swap for an <img> yourself)
+  glyph: "∑",                    // big symbol on the cover when no coverImage is set
+  coverImage: "",                // optional image path for the library card cover
   downloadUrl: "https://github.com/CJY5011/cjy-studios/releases/download/v1.0.0/my-app-1.0.0.apk", // or "apk/my-app-1.0.0.apk"
   sha: "paste the real SHA-256 here",
   short: "Short summary used by the release page.",
