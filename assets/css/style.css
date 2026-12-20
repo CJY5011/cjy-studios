@@ -813,12 +813,18 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 }
 .rating svg { width: 13px; height: 13px; fill: currentColor; }
 
+/* Browser play / download actions */
+.game-card-actions { display: flex; flex-direction: column; gap: 8px; }
+.game-card-actions .btn { width: 100%; }
+
 /* List variant */
 .game-card.is-list { flex-direction: row; align-items: stretch; }
 .game-card.is-list .game-card-media { width: 220px; flex: none; padding: 10px 0 10px 10px; }
 .game-card.is-list .game-card-media .cover { aspect-ratio: 4 / 3; height: 100%; }
 .game-card.is-list .game-card-body { padding: 16px 20px; }
 .game-card.is-list .btn-download { width: auto; align-self: flex-start; padding: 9px 18px; }
+.game-card.is-list .game-card-actions { flex-direction: row; flex-wrap: wrap; align-self: flex-start; }
+.game-card.is-list .game-card-actions .btn { width: auto; padding: 9px 18px; }
 
 /* Stat card */
 .stat-card {

@@ -197,9 +197,16 @@
           <span class="badge badge-mint badge-dot">Verified</span>
         </div>
 
-        <button class="btn btn-download btn-lg mt-4" type="button" data-g="download">
-          Download APK
-        </button>
+        <div class="stack stack-3 mt-4">
+          <a class="btn btn-primary btn-lg" data-g="browser" href="#" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span data-g="browserLabel">Play in browser</span>
+          </a>
+          <button class="btn btn-download btn-lg" type="button" data-g="download">
+            Download APK
+          </button>
+        </div>
+        <p class="text-xs muted mt-2" data-g="browserNote" hidden>Browser versions are covered by the <a class="link" href="terms.html#browser-play">browser play terms</a>.</p>
 
         <p class="text-xs muted center mt-2">
           <span data-g="version">v2.4.1</span> · <span data-g="size">64 MB</span> · Android <span data-g="android">7.0+</span>

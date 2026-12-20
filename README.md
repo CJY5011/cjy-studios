@@ -39,13 +39,13 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 
 | File | Page | What it's for |
 |---|---|---|
-| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
+| `index.html` | **Home** | Hero, highlights, "More than games" application spotlight, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Two ways to play" section, "Support the studio" Touch 'n Go donation section |
 | `games.html` | **Library** | Games and apps together: live search, type chips (Everything / Games / Apps) + category chips, sorting, grid/list view toggle, empty state |
 | `product.html` | **Release detail** | Dynamic per release via `?id=math-additional-math-generator` (works for games and apps). Hero banner, screenshots + lightbox, tabs (Overview / What's new / Reviews from `data.js`), sticky download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
 | `about.html` | **About** | Story, values, timeline, maker (CJY), contact form, press kit |
-| `privacy.html`, `terms.html` | Legal | Starter policies you should review before launch |
+| `privacy.html`, `terms.html` | Legal | Policies including browser game/application terms (`terms.html#browser-play`) — review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
 ```
@@ -71,7 +71,11 @@ CJY STUDIO/
 ### Add a game or app, or edit one
 Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for compatibility; it holds both games and apps). Every card, filter, related section and detail page updates automatically.
 
-**Browser-playable games:** the home page's "Play in your browser" section currently features **Grandma's Flowers V0.3** at `play/grandmas-flowers/` (`https://cjystudios.pages.dev/play/grandmas-flowers/`). It is the first and only browser-playable release for testing; to add another, copy its web game files into `play/<id>/`, add `playUrl: "play/<id>/"` to its `GAMES` entry, and add a matching card to `#play` in `index.html`.
+**Browser versions (games and applications):** the home page's "Play in your browser" section currently features **Grandma's Flowers V0.3** at `play/grandmas-flowers/` (`https://cjystudios.pages.dev/play/grandmas-flowers/`). It is the first and only browser-playable release for testing. The site is ready for future browser versions:
+- For a **game**, add `playUrl: "play/<id>/"` to its `GAMES` entry — its library card and release page then show a **Play in browser** button automatically.
+- For an **application**, add `useUrl: "tools/<id>/"` — its library card and release page show a **Use in browser** button automatically.
+- Copy the web files into `play/<id>/` (games) or `tools/<id>/` (apps) and, if you want it featured on the home page, add a card to `#play` (games) or replace the coming-soon card in `#browser-apps` (apps).
+- Browser use is covered by the "Playing games and using applications on this website" section in `terms.html` (`#browser-play`).
 
 ```js
 {

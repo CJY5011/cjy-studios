@@ -9,9 +9,12 @@
       https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.apk
       Remote release URLs download in place without sending players to GitHub.
    3. Set featured: true to sort it towards the top of the library.
-   4. Optional: add playUrl (for example "play/my-game/") for a browser-playable release.
-   5. Use type: "Game" or type: "App" — the library can filter by either.
-   6. Add any new genre to the genre chips in games.html.
+   4. Use type: "Game" or type: "App" — the library can filter by either.
+   5. Add any new genre to the genre chips in games.html.
+   BROWSER VERSIONS (optional)
+   - Games: add playUrl (for example "play/my-game/") to enable a "Play in browser" button.
+   - Apps:  add useUrl  (for example "tools/my-app/")  to enable a "Use in browser" button.
+   Entries with these fields get browser buttons on their library card and release page.
    ========================================================================== */
 
 const GAMES = [
@@ -495,6 +498,8 @@ const GENRES = [...new Set(GAMES.map((g) => g.genre))].sort();
 /* Small helpers shared by every page */
 const CJY = {
   byId: (id) => GAMES.find((g) => g.id === id),
+  browserUrl: (g) => (g.type === "App" ? g.useUrl || "" : g.playUrl || ""),
+  browserLabel: (g) => (g.type === "App" ? "Use in browser" : "Play in browser"),
   formatDate(iso) {
     const d = new Date(iso + "T00:00:00");
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

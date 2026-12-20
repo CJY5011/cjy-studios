@@ -14,6 +14,8 @@
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
     download:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    play:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     heart:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>',
     check:
@@ -154,9 +156,16 @@
   function cardHTML(g, opts) {
     opts = opts || {};
     const isList = opts.list ? " is-list" : "";
+    const browserUrl = CJY.browserUrl(g);
     const badges = [];
     if (g.type === "App") badges.push('<span class="badge badge-accent">App</span>');
     if (g.isNew) badges.push('<span class="badge badge-mint badge-dot">New</span>');
+    const actions = browserUrl
+      ? '<div class="game-card-actions">' +
+          '<a class="btn btn-primary" href="' + browserUrl + '">' + icon.play + " " + CJY.browserLabel(g) + "</a>" +
+          '<a class="btn btn-outline" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
+        "</div>"
+      : '<a class="btn btn-download" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>";
     return (
       '<article class="game-card reveal' + isList + '" data-id="' + g.id + '">' +
         '<div class="game-card-media">' +
@@ -177,7 +186,7 @@
             '<span class="dot"></span><span>v' + g.version + "</span>" +
             '<span class="dot"></span><span>' + g.size + "</span>" +
           "</div>" +
-          '<a class="btn btn-download" href="product.html?id=' + g.id + '">' + icon.download + " Download APK</a>" +
+          actions +
         "</div>" +
       "</article>"
     );
@@ -547,6 +556,17 @@
     set("[data-g='offline']", g.offline || "No connection needed for the core experience — any online features are noted on this page.");
     set("[data-g='filename']", fileNameOf(g.downloadUrl));
     set("[data-g='sha']", g.sha);
+
+    const browserUrl = CJY.browserUrl(g);
+    set("[data-g='browserLabel']", CJY.browserLabel(g));
+    $$("[data-g='browser']").forEach((btn) => {
+      btn.hidden = !browserUrl;
+      if (browserUrl) {
+        btn.href = browserUrl;
+        btn.setAttribute("aria-label", CJY.browserLabel(g) + " — " + g.title);
+      }
+    });
+    $$("[data-g='browserNote']").forEach((el) => (el.hidden = !browserUrl));
 
     $$("[data-g='reviews']").forEach((box) => {
       if (g.reviews && g.reviews.length) {
