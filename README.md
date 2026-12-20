@@ -44,7 +44,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 | `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner, optional screenshots + lightbox (shown when a release has `screenshots`), tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `install.html` | **Install APK guide** | 4-step guide for Android games and apps, PC note, FAQ accordion, requirements table |
-| `about.html` | **About** | Story, values, timeline, maker (CJY), social contact panel, press kit |
+| `about.html` | **About** | Story, values, maker (CJY), social contact panel, press kit |
 | `privacy.html`, `terms.html` | Legal | Policies including browser game/application terms (`terms.html#browser-play`) — review before launch |
 | `404.html` | Not found | Shown automatically by GitHub Pages / Netlify / Cloudflare |
 
@@ -205,7 +205,6 @@ The example/fictional catalogue entries and fake stats have been removed. Curren
 
 - **Catalogue** — only **Grandma's Flowers V0.3** is listed in `assets/js/data.js` (real GitHub Release asset at `CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`; rating `0`, downloads `0`, reviews `[]`). Add future games and apps slowly as real entries are ready.
 - **Stats** — About page shows 1 release shipped, 0 downloads, building since 2026, 0 ads served.
-- **Timeline** — only the real 2026 launch milestone is listed.
 - **Screenshots** — removed from the release page until real images are added to a `screenshots` array.
 - **Press kit** — marked "coming soon" until real files are linked.
 - **Donation section** — displays the Touch 'n Go account number `121563237174` with a copy button.
