@@ -145,6 +145,7 @@ The CJY monogram (master artwork saved at `tools/logo-source.jpg`) is used as th
 | `favicon.ico`, `assets/img/favicon.svg` | Browser-tab icons (navy tile, cream monogram) |
 | `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Home-screen / app icons |
 | `assets/img/og-cover.png` | 1200×630 social-share image used by the Open Graph tags |
+| `assets/img/cjy-profile.jpg` | CJY's profile picture shown in the About page maker card |
 
 Header and footer markup for the lockup (same on every page):
 
