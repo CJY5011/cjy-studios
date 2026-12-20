@@ -41,7 +41,7 @@ Requires Node.js (you already have v24). `tools/serve.js` is only for local prev
 |---|---|---|
 | `index.html` | **Home** | Hero, highlights, "Play in your browser" section (currently Grandma's Flowers V0.3 only), "Use apps in your browser" coming-soon section, "Support the studio" Touch 'n Go donation section |
 | `games.html` | **Library** | Games and apps together in one scrolling grid; no search/filters — most recently played games are sorted to the top |
-| `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner, optional screenshots + lightbox (shown when a release has `screenshots`), tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
+| `product.html` | **Release detail** | Dynamic per release via `?id=grandmas-flowers` (works for games and apps). Hero banner with background image and square game picture, tabs (Overview / What's new / Reviews from `data.js`), sticky browser/download card with specs + SHA-256, related releases |
 | `game.html` | Old URL redirect | Sends any old `game.html?id=…` links to `product.html` with the same query string |
 | `about.html` | **About** | Story, values, maker (CJY) |
 | `privacy.html`, `terms.html` | Legal | Policies including browser game/application terms (`terms.html#browser-play`) — review before launch |
@@ -55,7 +55,7 @@ CJY STUDIO/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
 │  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, recently-played sorting, modals, toasts
-│  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png, grandmas-flowers/ screenshots
+│  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png, grandmas-flowers/ icon + hero background
 ├─ play/
 │  └─ grandmas-flowers/  ← browser-playable game files (index.html, style.css, data/, src/, assets/)
 ├─ favicon.ico
@@ -95,7 +95,8 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   isNew: true,                   // shows the green "New" badge
   c1: "#14b8a6", c2: "#0ea5e9",  // cover gradient colours
   glyph: "∑",                    // big symbol on the cover when no coverImage is set
-  coverImage: "",                // optional image path for the library card cover
+  coverImage: "",                // game picture used on the library card cover
+  iconImage: "",                 // original application icon shown in the release page hero square (falls back to coverImage)
   heroImage: "",                 // optional background image for the release page hero banner
   downloadUrl: "https://github.com/CJY5011/cjy-studios/releases/download/v1.0.0/my-app-1.0.0.apk", // or "apk/my-app-1.0.0.apk"
   sha: "paste the real SHA-256 here",
@@ -103,7 +104,6 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   description: "Longer paragraph in the Overview tab.",
   offline: "One sentence about offline support, shown in the Overview tab.",
   features: ["Feature one", "Feature two"],
-  screenshots: [ { src: "assets/img/my-game/screenshot-1.png", label: "Short caption" } ], // optional; shown in the Screenshots gallery
   changelog: [ { version: "1.0.0", date: "2026-12-19", notes: ["First release"] } ],
   reviews: [], // add verified reviews only when real
 }
@@ -133,7 +133,7 @@ Everything is plain HTML. Current values to keep up to date:
 - Social links in the footer point to Instagram (`https://www.instagram.com/cjy5011/`) and X (`https://x.com/cjy5011`); update them in `index.html` and run `node tools/sync.js`.
 - Stats on the about page are truthful for now: **1 release shipped, 0 downloads, building since 2026, 0 ads served**.
 - **Grandma's Flowers V0.3** is the only release in the catalogue and downloads from its GitHub Release asset; ratings, reviews and download counts are 0 until they are real. Add future releases to `data.js` with real details only.
-- Screenshots are hidden unless a release has a `screenshots` array of image paths/labels in `data.js`.
+- The release page hero uses `heroImage` as its background image and `iconImage` (falling back to `coverImage`) as the square application picture (a glyph is shown if no image is set). There is no screenshots gallery section.
 
 ### Change colours / fonts
 All design tokens are at the top of **`assets/css/style.css`** under `:root` (the **midnight** theme) and `[data-theme="sunset"]` (the **sunset** theme). Change `--accent` and `--mint` and the whole site follows. The monogram colour is `--logo` (`#F5F1E7` on midnight, `#5B1F0D` on sunset). The drifting background blobs and bubbles are coloured by `--blob-*` and `--bubble-*` in the same two blocks.
@@ -208,7 +208,7 @@ The example/fictional catalogue entries and fake stats have been removed. Curren
 
 - **Catalogue** — only **Grandma's Flowers V0.3** is listed in `assets/js/data.js` (real GitHub Release asset at `CJY5011/Grandmas-Flowers-V0.1`, tag `v0.3`; rating `0`, downloads `0`, reviews `[]`). Add future games and apps slowly as real entries are ready.
 - **Stats** — About page shows 1 release shipped, 0 downloads, building since 2026, 0 ads served.
-- **Screenshots** — removed from the release page until real images are added to a `screenshots` array.
+- **Release page artwork** — hero uses the game's background image and square game picture; the screenshots gallery section has been removed.
 - **Donation section** — displays the Touch 'n Go account number `121563237174` with a copy button.
 - **Social links** — Instagram and X.
 - **Legal pages** — starter text; review before relying on it.
@@ -232,6 +232,6 @@ The example/fictional catalogue entries and fake stats have been removed. Curren
 
 1. Open the site locally and click through every page.
 2. Tell me what to adjust — colours, copy, page order, extra sections (e.g. a "Reviews" page, "Coming soon", a blog/news page, an app-request form, PC download links alongside APKs).
-3. Add real APKs, browser versions, game/app info and screenshots to `data.js` as they are ready.
+3. Add real APKs, browser versions and game/app info to `data.js` as they are ready.
 4. Push to `main` — GitHub is connected to Cloudflare Pages and deploys automatically.
 5. Keep stats, ratings, reviews and download counts at 0 until they are real.

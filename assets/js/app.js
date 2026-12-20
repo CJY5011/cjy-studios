@@ -417,7 +417,16 @@
         hero.style.setProperty("--hero-image", 'url("' + new URL(g.heroImage, document.baseURI).href + '")');
       }
     }
-    set("[data-g='glyph']", g.glyph);
+    const heroIcon = hero ? $(".game-hero-icon", hero) : null;
+    if (heroIcon) {
+      const heroIconSrc = g.iconImage || g.coverImage;
+      if (heroIconSrc) {
+        heroIcon.classList.add("has-image");
+        heroIcon.innerHTML = '<img src="' + heroIconSrc + '" alt="">';
+      } else {
+        heroIcon.textContent = g.glyph || "";
+      }
+    }
     set("[data-g='title']", g.title);
     set("[data-g='type']", g.type || "Game");
     set("[data-g='tagline']", g.tagline);
@@ -498,18 +507,6 @@
         .join("");
     });
 
-    const shots = Array.isArray(g.screenshots) ? g.screenshots : [];
-    $$("[data-g='screensSection']").forEach((el) => (el.hidden = shots.length === 0));
-    $$("[data-g='screens']").forEach((box) => {
-      box.innerHTML = shots
-        .map((shot, i) => {
-          const src = typeof shot === "string" ? shot : shot.src;
-          const label = (shot && typeof shot === "object" && shot.label) || "Screenshot " + (i + 1);
-          return '<button class="shot" type="button" data-shot="' + (i + 1) + '" aria-label="Open ' + label + '" style="background:#0c0c14;padding:0;border:1px solid var(--border)"><img src="' + src + '" alt="' + label + '" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button>';
-        })
-        .join("");
-    });
-
     $$("[data-g='download']").forEach((btn) => {
       btn.innerHTML = icon.download + " Download APK · " + g.size;
       on(btn, "click", () => downloadModal(g));
@@ -542,23 +539,6 @@
       observeReveals(related);
     }
 
-    // screenshots lightbox
-    $$("[data-g='screens']").forEach((box) =>
-      on(box, "click", (e) => {
-        const shot = e.target.closest("[data-shot]");
-        if (!shot) return;
-        const item = shots[Math.max(0, Number(shot.dataset.shot) - 1)];
-        const src = item ? (typeof item === "string" ? item : item.src) : "";
-        const label = (item && typeof item === "object" && item.label) || "Screenshot " + shot.dataset.shot;
-        if (!src) return;
-        openModal(
-          '<div class="modal-head"><div><h3 style="font-size:1rem">' + g.title + " — " + label + "</h3></div>" +
-            '<button class="icon-btn" data-close aria-label="Close">' + icon.close + "</button></div>" +
-            '<div class="modal-body"><img class="modal-img" src="' + src + '" alt="' + label + '"></div>',
-          { size: "modal-lg", label: "Screenshot" }
-        );
-      })
-    );
   }
 
   /* ---------- tabs / accordion ------------------------------------------- */
@@ -598,7 +578,7 @@
         openModal(
           '<div class="modal-head"><div><h3 style="font-size:1.15rem">Modal dialog</h3><p class="text-xs muted mt-1">Focus is trapped while open. Esc closes it.</p></div>' +
             '<button class="icon-btn" data-close aria-label="Close">' + icon.close + "</button></div>" +
-            '<div class="modal-body"><p class="text-sm">This is the shared modal component used by downloads, screenshots and confirmations across the site.</p></div>' +
+            '<div class="modal-body"><p class="text-sm">This is the shared modal component used by downloads and confirmations across the site.</p></div>' +
             '<div class="modal-foot"><button class="btn btn-primary" data-close>Got it</button><button class="btn btn-ghost" data-close>Cancel</button></div>',
           { label: "Example dialog" }
         )
