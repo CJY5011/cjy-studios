@@ -412,6 +412,10 @@
     if (hero) {
       hero.style.setProperty("--c1", g.c1);
       hero.style.setProperty("--c2", g.c2);
+      if (g.heroImage) {
+        hero.classList.add("has-image");
+        hero.style.setProperty("--hero-image", 'url("' + new URL(g.heroImage, document.baseURI).href + '")');
+      }
     }
     set("[data-g='glyph']", g.glyph);
     set("[data-g='title']", g.title);

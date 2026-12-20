@@ -55,7 +55,7 @@ CJY STUDIO/
 │  ├─ css/style.css      ← the whole design system (tokens + components + responsive)
 │  ├─ js/data.js         ← ★ your release catalogue lives here (games + apps)
 │  ├─ js/app.js          ← time-based theme (sunset/midnight), rendering, recently-played sorting, modals, toasts
-│  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png
+│  └─ img/               ← logo.png, logo-light.png, favicon.svg, app icons, og-cover.png, grandmas-flowers/ screenshots
 ├─ play/
 │  └─ grandmas-flowers/  ← browser-playable game files (index.html, style.css, data/, src/, assets/)
 ├─ favicon.ico
@@ -96,12 +96,14 @@ Open **`assets/js/data.js`** and edit the `GAMES` array (the name is kept for co
   c1: "#14b8a6", c2: "#0ea5e9",  // cover gradient colours
   glyph: "∑",                    // big symbol on the cover when no coverImage is set
   coverImage: "",                // optional image path for the library card cover
+  heroImage: "",                 // optional background image for the release page hero banner
   downloadUrl: "https://github.com/CJY5011/cjy-studios/releases/download/v1.0.0/my-app-1.0.0.apk", // or "apk/my-app-1.0.0.apk"
   sha: "paste the real SHA-256 here",
   short: "Short summary used by the release page.",
   description: "Longer paragraph in the Overview tab.",
   offline: "One sentence about offline support, shown in the Overview tab.",
   features: ["Feature one", "Feature two"],
+  screenshots: [ { src: "assets/img/my-game/screenshot-1.png", label: "Short caption" } ], // optional; shown in the Screenshots gallery
   changelog: [ { version: "1.0.0", date: "2026-12-19", notes: ["First release"] } ],
   reviews: [], // add verified reviews only when real
 }
